@@ -44,6 +44,12 @@ public partial class PlayerInventory : Node
         SelectedSlotChanged?.Invoke(slot);
         SelectedItemChanged?.Invoke(SelectedItem);
     }
+    
+    public ItemStack TryPickup(ItemStack stack)
+    {
+        stack = Hotbar.Add(stack);
+        return stack == null ? null : Backpack.Add(stack);
+    }
 
     private static int KeyToSlot(Key k) => k switch
     {

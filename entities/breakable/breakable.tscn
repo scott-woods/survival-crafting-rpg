@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://1kfd1ewjg6pu"]
+
+[ext_resource type="Script" uid="uid://dqob3ehih8nkr" path="res://entities/breakable/Breakable.cs" id="1_ln24u"]
+[ext_resource type="Texture2D" uid="uid://btqplw2f5o22e" path="res://assets/art/furniture.png" id="2_66wui"]
+[ext_resource type="PackedScene" uid="uid://bop3omdbihdkd" path="res://entities/item_pickup/item_pickup.tscn" id="2_qhvdx"]
+[ext_resource type="Script" uid="uid://bp2upumnjtykx" path="res://components/Health.cs" id="2_va7om"]
+[ext_resource type="Script" uid="uid://cysp8b144lcr1" path="res://components/Hurtbox.cs" id="3_0tlkh"]
+[ext_resource type="Script" uid="uid://dfyuhb10q15fb" path="res://src/items/ItemEntry.cs" id="3_xxvby"]
+[ext_resource type="Resource" uid="uid://cie84mjtwi5by" path="res://data/items/wood_scrap.tres" id="4_jw4k3"]
+
+[sub_resource type="Resource" id="Resource_j2m77"]
+script = ExtResource("3_xxvby")
+Item = ExtResource("4_jw4k3")
+Count = 3
+metadata/_custom_type_script = "uid://dfyuhb10q15fb"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhvdx"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66wui"]
+size = Vector2(16, 20)
+
+[node name="Breakable" type="StaticBody2D" unique_id=931254314 node_paths=PackedStringArray("_hurtbox", "_health", "_visual")]
+script = ExtResource("1_ln24u")
+_hurtbox = NodePath("Hurtbox")
+_health = NodePath("Health")
+_visual = NodePath("Visual")
+_pickupScene = ExtResource("2_qhvdx")
+_drops = Array[ExtResource("3_xxvby")]([SubResource("Resource_j2m77")])
+
+[node name="Visual" type="Node2D" parent="." unique_id=347005347]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1500645804]
+texture = ExtResource("2_66wui")
+region_enabled = true
+region_rect = Rect2(736, 72, 16, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=265840113]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_qhvdx")
+
+[node name="Health" type="Node" parent="." unique_id=287648796]
+script = ExtResource("2_va7om")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1512433824]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_0tlkh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1841407880]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_66wui")

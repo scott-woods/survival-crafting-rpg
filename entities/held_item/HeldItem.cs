@@ -99,7 +99,10 @@ public partial class HeldItem : Node2D
     private void OnHitboxAreaEntered(Area2D area)
     {
         if (_weapon == null || !_hitThisSwing.Add(area)) return;
-        GD.Print($"Hit {area.GetParent().Name}"); // temporary, for testing
+
+        if (area is Hurtbox hurtbox)
+            hurtbox.ReceiveHit(new HitData(_weapon.Damage, _weapon.Knockback, GlobalPosition));
+
         EmitSignal(SignalName.HitLanded, area, _weapon);
     }
 }

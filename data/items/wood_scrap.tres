@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cie84mjtwi5by"]
+
+[ext_resource type="Texture2D" uid="uid://dkqhs6rb33t6o" path="res://assets/art/icon.svg" id="1_6mpt1"]
+[ext_resource type="Script" uid="uid://cr23dcnuqbyu5" path="res://src/items/ItemDef.cs" id="1_re7v3"]
+
+[resource]
+script = ExtResource("1_re7v3")
+DisplayName = "Wood"
+Icon = ExtResource("1_6mpt1")
+MaxStack = 99
+metadata/_custom_type_script = "uid://cr23dcnuqbyu5"
