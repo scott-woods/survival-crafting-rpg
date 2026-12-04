@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dkby2cix8v5c2"]
+
+[ext_resource type="Script" uid="uid://b4clgjskfdcsj" path="res://ui/inventory/InventoryGrid.cs" id="1_fvqyl"]
+[ext_resource type="PackedScene" uid="uid://bj87j8v0fcq6" path="res://ui/slot_ui/slot_ui.tscn" id="2_imjkw"]
+
+[node name="InventoryGrid" type="GridContainer" unique_id=925414631]
+columns = 10
+script = ExtResource("1_fvqyl")
+_slotScene = ExtResource("2_imjkw")

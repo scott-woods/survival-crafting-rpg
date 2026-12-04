@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cgc10pk1x4vfn"]
+
+[ext_resource type="PackedScene" uid="uid://cj8fxgw7kimg6" path="res://world/cottage/cottage.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=1280207715]
+
+[node name="Cottage" parent="." unique_id=1437743626 instance=ExtResource("1_ig7tw")]

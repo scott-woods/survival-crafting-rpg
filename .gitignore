@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+*.translation
+
+# C# / .NET build output
+bin/
+obj/
+*.user
+
+# Editors
+.idea/
+.vs/
+.vscode/

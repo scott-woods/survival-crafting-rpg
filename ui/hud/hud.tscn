@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ch888p4xp61fr"]
+
+[ext_resource type="Script" uid="uid://iydrj8pcar0f" path="res://ui/hud/Hud.cs" id="1_4d6w6"]
+[ext_resource type="PackedScene" uid="uid://dkby2cix8v5c2" path="res://ui/inventory/inventory_grid.tscn" id="2_w75iv"]
+[ext_resource type="PackedScene" uid="uid://bj87j8v0fcq6" path="res://ui/slot_ui/slot_ui.tscn" id="3_c45xl"]
+
+[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid")]
+script = ExtResource("1_4d6w6")
+_hotbarGrid = NodePath("HotbarGrid")
+_backpackGrid = NodePath("Menu/CenterContainer/VBoxContainer/BackpackPanel/BackpackGrid")
+_menu = NodePath("Menu")
+_cursor = NodePath("SlotUI")
+_containerPanel = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel")
+_containerGrid = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel/ContainerGrid")
+
+[node name="Menu" type="ColorRect" parent="." unique_id=633141340]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3529412)
+
+[node name="CenterContainer" type="CenterContainer" parent="Menu" unique_id=38769056]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/CenterContainer" unique_id=1090349070]
+layout_mode = 2
+
+[node name="ContainerPanel" type="PanelContainer" parent="Menu/CenterContainer/VBoxContainer" unique_id=1642575487]
+visible = false
+layout_mode = 2
+
+[node name="ContainerGrid" parent="Menu/CenterContainer/VBoxContainer/ContainerPanel" unique_id=925414631 instance=ExtResource("2_w75iv")]
+layout_mode = 2
+
+[node name="BackpackPanel" type="PanelContainer" parent="Menu/CenterContainer/VBoxContainer" unique_id=437715288]
+layout_mode = 2
+
+[node name="BackpackGrid" parent="Menu/CenterContainer/VBoxContainer/BackpackPanel" unique_id=591974732 instance=ExtResource("2_w75iv")]
+layout_mode = 2
+
+[node name="HotbarGrid" parent="." unique_id=1125971290 instance=ExtResource("2_w75iv")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+
+[node name="SlotUI" parent="." unique_id=1880761991 instance=ExtResource("3_c45xl")]

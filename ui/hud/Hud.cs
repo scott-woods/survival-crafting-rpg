@@ -1,0 +1,98 @@
+using Godot;
+
+public partial class Hud : CanvasLayer
+{
+    [Export] private PlayerInventory _playerInventory;
+    [Export] private InventoryGrid _hotbarGrid;
+    [Export] private InventoryGrid _backpackGrid;
+    [Export] private Control _menu;
+    [Export] private SlotUI _cursor;
+    [Export] private Control _containerPanel;
+    [Export] private InventoryGrid _containerGrid;
+
+    private ItemStack _held;
+
+    public bool IsMenuOpen => _menu.Visible;
+
+    public override void _Ready()
+    {
+        _hotbarGrid.Bind(_playerInventory.Hotbar);
+        _backpackGrid.Bind(_playerInventory.Backpack);
+        _hotbarGrid.Highlight(_playerInventory.SelectedSlot);
+        _playerInventory.SelectedSlotChanged += _hotbarGrid.Highlight;
+
+        _hotbarGrid.SlotClicked += OnSlotClicked;
+        _backpackGrid.SlotClicked += OnSlotClicked;
+
+        _cursor.ConfigureAsCursor();
+        _cursor.Visible = false;
+        _menu.Visible = false;
+        
+        _containerGrid.SlotClicked += OnSlotClicked;
+        _containerPanel.Visible = false;
+        UIEvents.ContainerRequested += OnContainerRequested;
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event.IsActionPressed("inventory"))
+        {
+            SetMenuOpen(!IsMenuOpen);
+            GetViewport().SetInputAsHandled();
+        }
+        else if (IsMenuOpen && @event.IsActionPressed("ui_cancel"))
+        {
+            SetMenuOpen(false);
+            GetViewport().SetInputAsHandled();
+        }
+    }
+
+    public override void _Process(double delta)
+    {
+        if (_cursor.Visible)
+            _cursor.GlobalPosition = _cursor.GetGlobalMousePosition() - _cursor.Size / 2f;
+    }
+
+    private void SetMenuOpen(bool open)
+    {
+        if (!open && !TryStowHeld()) return;
+        _menu.Visible = open;
+        if (!open)
+        {
+            _containerPanel.Visible = false;
+            _containerGrid.Bind(null);
+        }
+    }
+
+    private bool TryStowHeld()
+    {
+        if (_held == null) return true;
+        _held = _playerInventory.Backpack.Add(_held);
+        if (_held != null) _held = _playerInventory.Hotbar.Add(_held);
+        RefreshCursor();
+        return _held == null;
+    }
+
+    private void OnSlotClicked(InventoryGrid grid, int index, MouseButton button)
+    {
+        if (!IsMenuOpen || button != MouseButton.Left) return;
+        _held = grid.Inventory.Exchange(index, _held);
+        RefreshCursor();
+    }
+
+    private void RefreshCursor()
+    {
+        _cursor.SetStack(_held);
+        _cursor.Visible = _held != null;
+    }
+    
+    public override void _ExitTree() =>
+        UIEvents.ContainerRequested -= OnContainerRequested;
+
+    private void OnContainerRequested(Inventory inventory)
+    {
+        _containerGrid.Bind(inventory);
+        _containerPanel.Visible = true;
+        _menu.Visible = true;
+    }
+}

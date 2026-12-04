@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dtcrq4gw2i48f"]
+
+[ext_resource type="Script" uid="uid://j1rb8j1vqh81" path="res://entities/chest/Chest.cs" id="1_uih34"]
+[ext_resource type="Script" uid="uid://dut6r2e2vu25c" path="res://components/Interactable.cs" id="2_m5ma0"]
+[ext_resource type="Script" uid="uid://dfyuhb10q15fb" path="res://src/items/ItemEntry.cs" id="2_vdnua"]
+[ext_resource type="Resource" uid="uid://dk3y4knhklwll" path="res://data/items/wooden_sword.tres" id="3_8qlbc"]
+[ext_resource type="Texture2D" uid="uid://btqplw2f5o22e" path="res://assets/art/furniture.png" id="4_8qlbc"]
+
+[sub_resource type="Resource" id="Resource_uih34"]
+script = ExtResource("2_vdnua")
+Item = ExtResource("3_8qlbc")
+metadata/_custom_type_script = "uid://dfyuhb10q15fb"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8qlbc"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bw3f2"]
+size = Vector2(16, 24)
+
+[node name="Chest" type="StaticBody2D" unique_id=2028973436 node_paths=PackedStringArray("_interactable")]
+script = ExtResource("1_uih34")
+_contents = [SubResource("Resource_uih34")]
+_interactable = NodePath("Interactable")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1443781645]
+texture = ExtResource("4_8qlbc")
+region_enabled = true
+region_rect = Rect2(752, 160, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=326922053]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_8qlbc")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1399556572]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_m5ma0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1701916864]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_bw3f2")

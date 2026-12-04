@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bj87j8v0fcq6"]
+
+[ext_resource type="Script" uid="uid://665atfat52qw" path="res://ui/slot_ui/SlotUI.cs" id="1_kr2mo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hx5n"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.21281517, 0.2811744, 0.5192507, 1)
+
+[node name="SlotUI" type="Control" unique_id=1880761991 node_paths=PackedStringArray("_icon", "_count", "_highlight", "_background")]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 20.0
+offset_bottom = 20.0
+script = ExtResource("1_kr2mo")
+_icon = NodePath("MarginContainer/Icon")
+_count = NodePath("Count")
+_highlight = NodePath("Highlight")
+_background = NodePath("Background")
+
+[node name="Background" type="Panel" parent="." unique_id=1427774670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1255306535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer" unique_id=2131385547]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="." unique_id=440282856]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+
+[node name="Highlight" type="Panel" parent="." unique_id=1139745505]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2hx5n")
