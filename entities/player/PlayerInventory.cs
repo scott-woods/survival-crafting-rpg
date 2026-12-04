@@ -1,8 +1,12 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 
 public partial class PlayerInventory : Node
 {
+    private readonly HashSet<ItemDef> _discovered = new();
+    private Inventory[] _all;
+    
     public const int HotbarSize = 10;
     public const int BackpackSize = 30;
 
@@ -11,12 +15,17 @@ public partial class PlayerInventory : Node
     public int SelectedSlot { get; private set; }
 
     public ItemDef SelectedItem => Hotbar[SelectedSlot]?.Def;
+    public IReadOnlyList<Inventory> All => _all ??= new[] { Hotbar, Backpack };
 
     public event Action<int> SelectedSlotChanged;     // for the HUD highlight
     public event Action<ItemDef> SelectedItemChanged; // for equipping
+    public event Action<ItemDef> ItemDiscovered;
 
     public override void _Ready()
     {
+        Backpack.SlotChanged += slot => CheckDiscovery(Backpack[slot]);
+        Hotbar.SlotChanged += slot => CheckDiscovery(Hotbar[slot]);
+        
         // The held item also changes if the selected slot's contents change.
         Hotbar.SlotChanged += slot =>
         {
@@ -57,4 +66,10 @@ public partial class PlayerInventory : Node
         Key.Key0 => 9,
         _ => -1,
     };
+
+    private void CheckDiscovery(ItemStack stack)
+    {
+        if (stack != null && _discovered.Add(stack.Def))
+            ItemDiscovered?.Invoke(stack.Def);
+    }
 }

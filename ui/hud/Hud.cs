@@ -9,7 +9,9 @@ public partial class Hud : CanvasLayer
     [Export] private SlotUI _cursor;
     [Export] private Control _containerPanel;
     [Export] private InventoryGrid _containerGrid;
+    [Export] private RecipeBook _recipeBook;
 
+    private CraftingMenu _craftingMenu;
     private ItemStack _held;
 
     public bool IsMenuOpen => _menu.Visible;
@@ -31,13 +33,21 @@ public partial class Hud : CanvasLayer
         _containerGrid.SlotClicked += OnSlotClicked;
         _containerPanel.Visible = false;
         UIEvents.ContainerRequested += OnContainerRequested;
+
+        _craftingMenu = GetNode<CraftingMenu>("%CraftingMenu");
+        _craftingMenu.Initialize(_playerInventory, _recipeBook);
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event.IsActionPressed("inventory"))
+        if (@event.IsActionPressed("inventory") && !_craftingMenu.IsOpen)
         {
             SetMenuOpen(!IsMenuOpen);
+            GetViewport().SetInputAsHandled();
+        }
+        else if (@event.IsActionPressed("crafting") && !IsMenuOpen)
+        {
+            _craftingMenu.Toggle("none");
             GetViewport().SetInputAsHandled();
         }
         else if (IsMenuOpen && @event.IsActionPressed("ui_cancel"))

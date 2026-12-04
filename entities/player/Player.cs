@@ -11,6 +11,7 @@ public partial class Player : CharacterBody2D
     [Export] private Node2D _visuals;
     [Export] private HeldItem _heldItem;
     [Export] private PlayerInventory _inventory;
+    [Export] private RecipeBook _recipeBook;
 
     public Vector2 Facing { get; private set; } = Vector2.Down;
 

@@ -1,3 +1,6 @@
+/// <summary>
+/// Representation of items in an inventory
+/// </summary>
 public class ItemStack
 {
     public ItemDef Def { get; }

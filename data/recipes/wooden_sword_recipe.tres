@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://40vuimvi6ku1"]
+
+[ext_resource type="Script" uid="uid://n8rym6muha2k" path="res://src/crafting/Ingredient.cs" id="1_h18k2"]
+[ext_resource type="Script" uid="uid://bfpli148x64pu" path="res://src/crafting/Recipe.cs" id="2_fjm68"]
+[ext_resource type="Resource" uid="uid://cie84mjtwi5by" path="res://data/items/wood_scrap.tres" id="2_oi5fh"]
+[ext_resource type="Resource" uid="uid://dk3y4knhklwll" path="res://data/items/wooden_sword.tres" id="3_6fhrq"]
+[ext_resource type="Script" uid="uid://dfyuhb10q15fb" path="res://src/items/ItemEntry.cs" id="4_x5aw5"]
+
+[sub_resource type="Resource" id="Resource_oi5fh"]
+script = ExtResource("1_h18k2")
+Item = ExtResource("2_oi5fh")
+Count = 2
+metadata/_custom_type_script = "uid://n8rym6muha2k"
+
+[sub_resource type="Resource" id="Resource_hbmba"]
+script = ExtResource("4_x5aw5")
+Item = ExtResource("3_6fhrq")
+metadata/_custom_type_script = "uid://dfyuhb10q15fb"
+
+[resource]
+script = ExtResource("2_fjm68")
+DisplayName = "Wooden Sword"
+Ingredients = Array[ExtResource("1_h18k2")]([SubResource("Resource_oi5fh")])
+Output = SubResource("Resource_hbmba")
+UnlockedByItem = ExtResource("2_oi5fh")
+Station = "none"
+metadata/_custom_type_script = "uid://bfpli148x64pu"

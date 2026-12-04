@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://iydrj8pcar0f" path="res://ui/hud/Hud.cs" id="1_4d6w6"]
 [ext_resource type="PackedScene" uid="uid://dkby2cix8v5c2" path="res://ui/inventory/inventory_grid.tscn" id="2_w75iv"]
 [ext_resource type="PackedScene" uid="uid://bj87j8v0fcq6" path="res://ui/slot_ui/slot_ui.tscn" id="3_c45xl"]
+[ext_resource type="PackedScene" uid="uid://dcfg6txmba0st" path="res://ui/crafting_menu/crafting_menu.tscn" id="3_w75iv"]
 
 [node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid")]
 script = ExtResource("1_4d6w6")
@@ -55,5 +56,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 3
+
+[node name="CraftingMenu" parent="." unique_id=1672271716 instance=ExtResource("3_w75iv")]
+unique_name_in_owner = true
 
 [node name="SlotUI" parent="." unique_id=1880761991 instance=ExtResource("3_c45xl")]

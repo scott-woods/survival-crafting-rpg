@@ -78,4 +78,51 @@ public class Inventory
 
         return stack.Count > 0 ? stack : null;
     }
+
+    public int CountWhere(Predicate<ItemDef> match)
+    {
+        int total = 0;
+        foreach (ItemStack s in _slots)
+            if (s != null && match(s.Def))
+                total += s.Count;
+        return total;
+    }
+
+    public int RemoveWhere(Predicate<ItemDef> match, int count)
+    {
+        int remaining = count;
+        while (remaining > 0)
+        {
+            int best = -1;
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                ItemStack s = _slots[i];
+                if (s == null || !match(s.Def)) continue;
+                if (best < 0 || s.Count < _slots[best].Count) best = i;
+            }
+
+            if (best < 0) break;
+
+            ItemStack stack = _slots[best];
+            int taken = Math.Min(stack.Count, remaining);
+            stack.Count -= taken;
+            remaining -= taken;
+            if (stack.Count <= 0) _slots[best] = null;
+            SlotChanged?.Invoke(best);
+        }
+
+        return count - remaining;
+    }
+
+    public int SpaceFor(ItemDef def)
+    {
+        int space = 0;
+        foreach (ItemStack s in _slots)
+        {
+            if (s == null) space += def.MaxStack;
+            else if (s.Def == def) space += s.SpaceLeft;
+        }
+
+        return space;
+    }
 }

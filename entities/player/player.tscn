@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://bc4njvt3hsrra" path="res://components/Interactor.cs" id="4_p47bc"]
 [ext_resource type="Script" uid="uid://c2g2a7qle71iu" path="res://entities/player/PlayerInventory.cs" id="5_p47bc"]
 [ext_resource type="Script" uid="uid://ddkameg2npxtd" path="res://components/PickupCollector.cs" id="6_8fjmc"]
+[ext_resource type="Script" uid="uid://dcr12n6362ysm" path="res://components/RecipeBook.cs" id="7_qiwj3"]
+[ext_resource type="Script" uid="uid://bfpli148x64pu" path="res://src/crafting/Recipe.cs" id="8_26q78"]
+[ext_resource type="Resource" uid="uid://40vuimvi6ku1" path="res://data/recipes/wooden_sword_recipe.tres" id="9_bectd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ufopb"]
 size = Vector2(7, 5)
@@ -147,7 +150,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_fkugw"]
 radius = 12.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1345679283 node_paths=PackedStringArray("_sprite", "_animationPlayer", "_visuals", "_heldItem", "_inventory")]
+[node name="Player" type="CharacterBody2D" unique_id=1345679283 node_paths=PackedStringArray("_sprite", "_animationPlayer", "_visuals", "_heldItem", "_inventory", "_recipeBook")]
 motion_mode = 1
 script = ExtResource("1_rkbax")
 _sprite = NodePath("Visuals/Sprite2D")
@@ -155,6 +158,7 @@ _animationPlayer = NodePath("AnimationPlayer")
 _visuals = NodePath("Visuals")
 _heldItem = NodePath("HeldItem")
 _inventory = NodePath("PlayerInventory")
+_recipeBook = NodePath("RecipeBook")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690221601]
 position = Vector2(0.5, 0.5)
@@ -190,3 +194,8 @@ _inventory = NodePath("../PlayerInventory")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupCollector" unique_id=244018616]
 shape = SubResource("CircleShape2D_fkugw")
+
+[node name="RecipeBook" type="Node" parent="." unique_id=1144068981 node_paths=PackedStringArray("_inventory")]
+script = ExtResource("7_qiwj3")
+_inventory = NodePath("../PlayerInventory")
+_allRecipes = Array[ExtResource("8_26q78")]([ExtResource("9_bectd")])
