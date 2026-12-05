@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ch888p4xp61fr" path="res://ui/hud/hud.tscn" id="4_54lia"]
 [ext_resource type="PackedScene" uid="uid://dtcrq4gw2i48f" path="res://entities/chest/chest.tscn" id="4_gxsgd"]
 [ext_resource type="PackedScene" uid="uid://1kfd1ewjg6pu" path="res://entities/breakable/breakable.tscn" id="5_lfqao"]
+[ext_resource type="PackedScene" uid="uid://bnksyollbt163" path="res://entities/cottage_desk/cottage_desk.tscn" id="6_4alvv"]
+[ext_resource type="PackedScene" uid="uid://btl7gcw8ohuxy" path="res://entities/liberty_bibberty/liberty_bibberty.tscn" id="7_ngdqj"]
 
 [node name="Cottage" type="Node2D" unique_id=1437743626]
 
@@ -28,5 +30,11 @@ _recipeBook = NodePath("../Player/RecipeBook")
 
 [node name="Breakable" parent="." unique_id=931254314 instance=ExtResource("5_lfqao")]
 position = Vector2(200, 48)
+
+[node name="CottageDesk" parent="." unique_id=2036601387 instance=ExtResource("6_4alvv")]
+position = Vector2(72, 0)
+
+[node name="LibertyBibberty" parent="." unique_id=125493913 instance=ExtResource("7_ngdqj")]
+position = Vector2(32, 56)
 
 [editable path="Player"]

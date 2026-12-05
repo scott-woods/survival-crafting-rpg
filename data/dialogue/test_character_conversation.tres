@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Conversation" format=3 uid="uid://ce0f0s6hvketn"]
+
+[ext_resource type="Script" uid="uid://beiaiu3fbculd" path="res://src/dialogue/DialogueLine.cs" id="1_es1bf"]
+[ext_resource type="Resource" uid="uid://rd0dwegbp7oq" path="res://data/dialogue/liberty_bibberty.tres" id="2_b3j52"]
+[ext_resource type="Script" uid="uid://r4jxtsc0kjnc" path="res://src/dialogue/Conversation.cs" id="2_bm6ck"]
+
+[sub_resource type="Resource" id="Resource_jrjoh"]
+script = ExtResource("1_es1bf")
+Speaker = ExtResource("2_b3j52")
+Text = "Liberty Liberty, LIBERETY, BIBBERTY."
+metadata/_custom_type_script = "uid://beiaiu3fbculd"
+
+[sub_resource type="Resource" id="Resource_xs4hm"]
+script = ExtResource("1_es1bf")
+Speaker = ExtResource("2_b3j52")
+Text = "Jesus cannot save you from your sins."
+metadata/_custom_type_script = "uid://beiaiu3fbculd"
+
+[resource]
+script = ExtResource("2_bm6ck")
+Lines = Array[ExtResource("1_es1bf")]([SubResource("Resource_jrjoh"), SubResource("Resource_xs4hm")])
+metadata/_custom_type_script = "uid://r4jxtsc0kjnc"

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bnksyollbt163"]
+
+[ext_resource type="Texture2D" uid="uid://btqplw2f5o22e" path="res://assets/art/furniture.png" id="1_0lhqm"]
+[ext_resource type="Script" uid="uid://dut6r2e2vu25c" path="res://components/Interactable.cs" id="1_ksy3m"]
+[ext_resource type="Script" uid="uid://c2wvhluxsmh8k" path="res://components/Inspectable.cs" id="2_nlrim"]
+[ext_resource type="Resource" uid="uid://ccvpr6lmw0xne" path="res://data/dialogue/test_conversation.tres" id="4_i2l0n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqq65"]
+size = Vector2(31.5, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lhqm"]
+size = Vector2(32, 23)
+
+[node name="CottageDesk" type="StaticBody2D" unique_id=2036601387]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=707998324]
+texture = ExtResource("1_0lhqm")
+region_enabled = true
+region_rect = Rect2(48, 16, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1335292376]
+position = Vector2(0.25, 8)
+shape = SubResource("RectangleShape2D_kqq65")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1547506155]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_ksy3m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=1913899222]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_0lhqm")
+
+[node name="Inspectable" type="Node" parent="." unique_id=436784727 node_paths=PackedStringArray("_interactable")]
+script = ExtResource("2_nlrim")
+_interactable = NodePath("../Interactable")
+_conversation = ExtResource("4_i2l0n")

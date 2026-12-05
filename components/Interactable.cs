@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// Component for anything that can be interacted with by the player
+/// </summary>
 public partial class Interactable : Area2D
 {
     [Signal] public delegate void InteractedEventHandler(Node2D interactor);

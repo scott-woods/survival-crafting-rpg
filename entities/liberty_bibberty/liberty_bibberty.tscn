@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://btl7gcw8ohuxy"]
+
+[ext_resource type="Script" uid="uid://c2wvhluxsmh8k" path="res://components/Inspectable.cs" id="1_5kbu6"]
+[ext_resource type="Texture2D" uid="uid://dn1gnu1bd80cg" path="res://assets/art/liberty_biberty_cutout.png" id="1_chqek"]
+[ext_resource type="Script" uid="uid://dut6r2e2vu25c" path="res://components/Interactable.cs" id="1_r3ixc"]
+[ext_resource type="Resource" uid="uid://ce0f0s6hvketn" path="res://data/dialogue/test_character_conversation.tres" id="4_8wajk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8wajk"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chqek"]
+radius = 16.0
+
+[node name="LibertyBibberty" type="StaticBody2D" unique_id=125493913]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=768354506]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_chqek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1332301670]
+shape = SubResource("CircleShape2D_8wajk")
+
+[node name="Interactable" type="Area2D" parent="." unique_id=1637809120]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_r3ixc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=2027483881]
+shape = SubResource("CircleShape2D_chqek")
+
+[node name="Inspectable" type="Node" parent="." unique_id=1097369623 node_paths=PackedStringArray("_interactable")]
+script = ExtResource("1_5kbu6")
+_interactable = NodePath("../Interactable")
+_conversation = ExtResource("4_8wajk")

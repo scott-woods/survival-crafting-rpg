@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Character" format=3 uid="uid://rd0dwegbp7oq"]
+
+[ext_resource type="Texture2D" uid="uid://dn1gnu1bd80cg" path="res://assets/art/liberty_biberty_cutout.png" id="1_1e47c"]
+[ext_resource type="Script" uid="uid://cx7wyuy0ed2pr" path="res://src/dialogue/Character.cs" id="2_ik3fu"]
+
+[resource]
+script = ExtResource("2_ik3fu")
+DisplayName = "Liberty Bibberty"
+DefaultPortrait = ExtResource("1_1e47c")
+metadata/_custom_type_script = "uid://cx7wyuy0ed2pr"

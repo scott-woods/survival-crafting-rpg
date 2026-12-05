@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 public partial class Hud : CanvasLayer
@@ -13,6 +14,7 @@ public partial class Hud : CanvasLayer
 
     private CraftingMenu _craftingMenu;
     private ItemStack _held;
+    private DialogueBox _dialogueBox;
 
     public bool IsMenuOpen => _menu.Visible;
 
@@ -36,6 +38,9 @@ public partial class Hud : CanvasLayer
 
         _craftingMenu = GetNode<CraftingMenu>("%CraftingMenu");
         _craftingMenu.Initialize(_playerInventory, _recipeBook);
+
+        _dialogueBox = GetNode<DialogueBox>("%DialogueBox");
+        UIEvents.ConversationRequested += OnConversationRequested;
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -95,9 +100,12 @@ public partial class Hud : CanvasLayer
         _cursor.SetStack(_held);
         _cursor.Visible = _held != null;
     }
-    
-    public override void _ExitTree() =>
+
+    public override void _ExitTree()
+    {
         UIEvents.ContainerRequested -= OnContainerRequested;
+        UIEvents.ConversationRequested -= OnConversationRequested;
+    }
 
     private void OnContainerRequested(Inventory inventory)
     {
@@ -105,4 +113,7 @@ public partial class Hud : CanvasLayer
         _containerPanel.Visible = true;
         _menu.Visible = true;
     }
+    
+    private void OnConversationRequested(Conversation conversation, Action onFinished) =>
+        _dialogueBox.Play(conversation, onFinished);
 }

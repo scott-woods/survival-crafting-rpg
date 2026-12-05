@@ -1,5 +1,8 @@
 using Godot;
 
+/// <summary>
+/// Component that allows the entity to interact with interactable objects
+/// </summary>
 public partial class Interactor : Node2D
 {
     [Export(PropertyHint.Layers2DPhysics)] private uint _interactableMask = 1u << 3; // layer 4

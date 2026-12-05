@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="Conversation" format=3 uid="uid://ccvpr6lmw0xne"]
+
+[ext_resource type="Script" uid="uid://beiaiu3fbculd" path="res://src/dialogue/DialogueLine.cs" id="1_1y2sc"]
+[ext_resource type="Script" uid="uid://r4jxtsc0kjnc" path="res://src/dialogue/Conversation.cs" id="2_qtji7"]
+
+[sub_resource type="Resource" id="Resource_jrjoh"]
+script = ExtResource("1_1y2sc")
+Text = "I'm really americanized. I like america, to be honest with you..."
+metadata/_custom_type_script = "uid://beiaiu3fbculd"
+
+[sub_resource type="Resource" id="Resource_1y2sc"]
+script = ExtResource("1_1y2sc")
+Text = "Me when I'm on Vybismo and I fucking GET you."
+metadata/_custom_type_script = "uid://beiaiu3fbculd"
+
+[resource]
+script = ExtResource("2_qtji7")
+Lines = Array[ExtResource("1_1y2sc")]([SubResource("Resource_jrjoh"), SubResource("Resource_1y2sc")])
+metadata/_custom_type_script = "uid://r4jxtsc0kjnc"
