@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -22,6 +23,10 @@ public partial class CraftingMenu : Control
     private readonly Dictionary<Recipe, Button> _buttons = new();
 
     public bool IsOpen => Visible;
+    
+    public event Action Opened;
+    public event Action Closed;
+    public event Action Crafted;
 
     public override void _Ready()
     {
@@ -64,12 +69,14 @@ public partial class CraftingMenu : Control
         foreach (Inventory inv in _inventory.All) inv.SlotChanged += OnSlotChanged;
         RebuildList();
         Visible = true;
+        Opened?.Invoke();
     }
 
     public void Close()
     {
         foreach (Inventory inv in _inventory.All) inv.SlotChanged -= OnSlotChanged;
         Visible = false;
+        Closed?.Invoke();
     }
 
     public override void _ExitTree()
@@ -180,7 +187,8 @@ public partial class CraftingMenu : Control
     private void OnCraftPressed()
     {
         if (_selected == null) return;
-        Crafting.Craft(_selected, _quantity, _inventory.All, _inventory.All);
+        if (Crafting.Craft(_selected, _quantity, _inventory.All, _inventory.All))
+            Crafted?.Invoke();
         Refresh();
     }
 

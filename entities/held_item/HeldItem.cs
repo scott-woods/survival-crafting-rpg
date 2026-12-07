@@ -65,6 +65,7 @@ public partial class HeldItem : Node2D
 
     private void StartSwing(float aim)
     {
+        Audio.Play(_weapon.SwingSound);
         _swinging = true;
         _hitThisSwing.Clear();
         _swingDir = -_swingDir;

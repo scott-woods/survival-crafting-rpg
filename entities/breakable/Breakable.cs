@@ -7,6 +7,8 @@ public partial class Breakable : StaticBody2D
     [Export] private Node2D _visual;
     [Export] private PackedScene _pickupScene;
     [Export] private Godot.Collections.Array<ItemEntry> _drops = new();
+    [Export] private AudioStream _hitSound;
+    [Export] private AudioStream _breakSound;
 
     public override void _Ready()
     {
@@ -17,6 +19,9 @@ public partial class Breakable : StaticBody2D
     private void OnHit(HitData hit)
     {
         _health.TakeDamage(hit.Damage);
+        if (_health.IsDead) return;
+
+        Audio.PlayAt(_hitSound, GlobalPosition);
         Shake();
     }
 
@@ -34,6 +39,7 @@ public partial class Breakable : StaticBody2D
 
     private void Break()
     {
+        Audio.PlayAt(_breakSound, GlobalPosition);
         var parent = GetParent<Node2D>();
         Vector2 origin = parent.ToLocal(GlobalPosition);
 

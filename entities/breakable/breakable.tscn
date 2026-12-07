@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://cysp8b144lcr1" path="res://components/Hurtbox.cs" id="3_0tlkh"]
 [ext_resource type="Script" uid="uid://dfyuhb10q15fb" path="res://src/items/ItemEntry.cs" id="3_xxvby"]
 [ext_resource type="Resource" uid="uid://cie84mjtwi5by" path="res://data/items/wood_scrap.tres" id="4_jw4k3"]
+[ext_resource type="AudioStream" uid="uid://cydrtij13l5fl" path="res://assets/audio/sfx/crate_hit.wav" id="5_l4gtx"]
+[ext_resource type="AudioStream" uid="uid://cjkvtmm5252id" path="res://assets/audio/sfx/crate_break.wav" id="6_0uyr1"]
 
 [sub_resource type="Resource" id="Resource_j2m77"]
 script = ExtResource("3_xxvby")
@@ -27,6 +29,8 @@ _health = NodePath("Health")
 _visual = NodePath("Visual")
 _pickupScene = ExtResource("2_qhvdx")
 _drops = Array[ExtResource("3_xxvby")]([SubResource("Resource_j2m77")])
+_hitSound = ExtResource("5_l4gtx")
+_breakSound = ExtResource("6_0uyr1")
 
 [node name="Visual" type="Node2D" parent="." unique_id=347005347]
 

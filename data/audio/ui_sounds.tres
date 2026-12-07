@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UiSounds" format=3 uid="uid://dfeoowfqfrc0"]
+
+[ext_resource type="Script" uid="uid://bjkb5bpq4y1kh" path="res://src/UiSounds.cs" id="1_0v227"]
+[ext_resource type="AudioStream" uid="uid://ruxkjoitx8sw" path="res://assets/audio/sfx/chest_close.mp3" id="1_6io21"]
+[ext_resource type="AudioStream" uid="uid://cxjp0gic115fm" path="res://assets/audio/sfx/chest_open.mp3" id="2_o2qyu"]
+[ext_resource type="AudioStream" uid="uid://dwwlxere43xkg" path="res://assets/audio/sfx/craft.mp3" id="3_k4xba"]
+[ext_resource type="AudioStream" uid="uid://bsn7l7ipuwcjk" path="res://assets/audio/sfx/hotbar_sound.wav" id="4_o3cqw"]
+[ext_resource type="AudioStream" uid="uid://w1fger6tkrn" path="res://assets/audio/sfx/item_pick_up.wav" id="5_b8cr2"]
+[ext_resource type="AudioStream" uid="uid://b18m1gyoea8vt" path="res://assets/audio/sfx/item_place.wav" id="6_1tc16"]
+[ext_resource type="AudioStream" uid="uid://2kvvq4txouxn" path="res://assets/audio/sfx/menu_close.wav" id="7_4srhm"]
+[ext_resource type="AudioStream" uid="uid://so482dkp6l4d" path="res://assets/audio/sfx/menu_open.wav" id="8_yl8km"]
+
+[resource]
+script = ExtResource("1_0v227")
+HotbarSelect = ExtResource("4_o3cqw")
+MenuOpen = ExtResource("8_yl8km")
+MenuClose = ExtResource("7_4srhm")
+ChestOpen = ExtResource("2_o2qyu")
+ChestClose = ExtResource("1_6io21")
+ItemPickUp = ExtResource("5_b8cr2")
+ItemPlace = ExtResource("6_1tc16")
+Craft = ExtResource("3_k4xba")
+metadata/_custom_type_script = "uid://bjkb5bpq4y1kh"

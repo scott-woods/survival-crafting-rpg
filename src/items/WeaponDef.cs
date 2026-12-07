@@ -13,4 +13,5 @@ public partial class WeaponDef : ItemDef
     [Export] public Vector2 GripOffset { get; set; } = Vector2.Zero;
     [Export] public int ArtRotationDegrees { get; set; } = 0;
     [Export] public Texture2D HeldTexture { get; set; }
+    [Export] public AudioStream SwingSound { get; set; }
 }

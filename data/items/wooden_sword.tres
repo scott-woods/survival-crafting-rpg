@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b6j6tccd2lnhx" path="res://assets/art/wooden_weapons.png" id="1_ddwwj"]
 [ext_resource type="Script" uid="uid://2sbp0iihrcys" path="res://src/items/WeaponDef.cs" id="1_v28gj"]
+[ext_resource type="AudioStream" uid="uid://b6bps6p6vc5ja" path="res://assets/audio/sfx/sword_swing_1.wav" id="2_q4h6c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ufopb"]
 atlas = ExtResource("1_ddwwj")
@@ -18,5 +19,6 @@ HitboxSize = Vector2(36, 14)
 GripOffset = Vector2(8, 42)
 ArtRotationDegrees = 90
 HeldTexture = SubResource("AtlasTexture_ufopb")
+SwingSound = ExtResource("2_q4h6c")
 Icon = SubResource("AtlasTexture_i5r8b")
 metadata/_custom_type_script = "uid://2sbp0iihrcys"

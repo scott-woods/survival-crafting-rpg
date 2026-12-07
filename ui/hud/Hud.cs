@@ -11,6 +11,7 @@ public partial class Hud : CanvasLayer
     [Export] private Control _containerPanel;
     [Export] private InventoryGrid _containerGrid;
     [Export] private RecipeBook _recipeBook;
+    [Export] private UiSounds _sounds;
 
     private CraftingMenu _craftingMenu;
     private ItemStack _held;
@@ -41,6 +42,11 @@ public partial class Hud : CanvasLayer
 
         _dialogueBox = GetNode<DialogueBox>("%DialogueBox");
         UIEvents.ConversationRequested += OnConversationRequested;
+        
+        _playerInventory.SelectedSlotChanged += _ => Audio.Play(_sounds.HotbarSelect, Audio.UiBus);
+        _craftingMenu.Opened += () => Audio.Play(_sounds.MenuOpen, Audio.UiBus);
+        _craftingMenu.Closed += () => Audio.Play(_sounds.MenuClose, Audio.UiBus);
+        _craftingMenu.Crafted += () => Audio.Play(_sounds.Craft, Audio.UiBus);
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -71,11 +77,23 @@ public partial class Hud : CanvasLayer
     private void SetMenuOpen(bool open)
     {
         if (!open && !TryStowHeld()) return;
+
+        bool wasContainer = _containerPanel.Visible;
+        bool changed = _menu.Visible != open;
         _menu.Visible = open;
+
         if (!open)
         {
             _containerPanel.Visible = false;
             _containerGrid.Bind(null);
+        }
+
+        if (changed)
+        {
+            AudioStream sound = open ? _sounds.MenuOpen
+                : wasContainer ? _sounds.ChestClose
+                : _sounds.MenuClose;
+            Audio.Play(sound, Audio.UiBus);
         }
     }
 
@@ -88,10 +106,17 @@ public partial class Hud : CanvasLayer
         return _held == null;
     }
 
+
     private void OnSlotClicked(InventoryGrid grid, int index, MouseButton button)
     {
         if (!IsMenuOpen || button != MouseButton.Left) return;
+
+        ItemStack before = _held;
         _held = grid.Inventory.Exchange(index, _held);
+
+        if (before == null && _held != null) Audio.Play(_sounds.ItemPickUp, Audio.UiBus);
+        else if (before != null) Audio.Play(_sounds.ItemPlace, Audio.UiBus);
+
         RefreshCursor();
     }
 
@@ -112,6 +137,7 @@ public partial class Hud : CanvasLayer
         _containerGrid.Bind(inventory);
         _containerPanel.Visible = true;
         _menu.Visible = true;
+        Audio.Play(_sounds.ChestOpen, Audio.UiBus);
     }
     
     private void OnConversationRequested(Conversation conversation, Action onFinished) =>

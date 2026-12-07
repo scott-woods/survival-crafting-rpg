@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ch888p4xp61fr" path="res://ui/hud/hud.tscn" id="4_54lia"]
 [ext_resource type="PackedScene" uid="uid://dtcrq4gw2i48f" path="res://entities/chest/chest.tscn" id="4_gxsgd"]
 [ext_resource type="PackedScene" uid="uid://1kfd1ewjg6pu" path="res://entities/breakable/breakable.tscn" id="5_lfqao"]
+[ext_resource type="Resource" uid="uid://dfeoowfqfrc0" path="res://data/audio/ui_sounds.tres" id="5_q1nhi"]
 [ext_resource type="PackedScene" uid="uid://bnksyollbt163" path="res://entities/cottage_desk/cottage_desk.tscn" id="6_4alvv"]
 [ext_resource type="PackedScene" uid="uid://btl7gcw8ohuxy" path="res://entities/liberty_bibberty/liberty_bibberty.tscn" id="7_ngdqj"]
 
@@ -27,6 +28,7 @@ position = Vector2(144, 0)
 [node name="Hud" parent="." unique_id=279177133 node_paths=PackedStringArray("_playerInventory", "_recipeBook") instance=ExtResource("4_54lia")]
 _playerInventory = NodePath("../Player/PlayerInventory")
 _recipeBook = NodePath("../Player/RecipeBook")
+_sounds = ExtResource("5_q1nhi")
 
 [node name="Breakable" parent="." unique_id=931254314 instance=ExtResource("5_lfqao")]
 position = Vector2(200, 48)
