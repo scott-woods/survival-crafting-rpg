@@ -16,6 +16,16 @@ Item = ExtResource("4_jw4k3")
 Count = 3
 metadata/_custom_type_script = "uid://dfyuhb10q15fb"
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8wajk"]
+random_pitch = 1.0656005
+streams_count = 1
+stream_0/stream = ExtResource("5_l4gtx")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_45r8x"]
+random_pitch = 1.0656005
+streams_count = 1
+stream_0/stream = ExtResource("6_0uyr1")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhvdx"]
 size = Vector2(16, 16)
 
@@ -29,8 +39,8 @@ _health = NodePath("Health")
 _visual = NodePath("Visual")
 _pickupScene = ExtResource("2_qhvdx")
 _drops = Array[ExtResource("3_xxvby")]([SubResource("Resource_j2m77")])
-_hitSound = ExtResource("5_l4gtx")
-_breakSound = ExtResource("6_0uyr1")
+_hitSound = SubResource("AudioStreamRandomizer_8wajk")
+_breakSound = SubResource("AudioStreamRandomizer_45r8x")
 
 [node name="Visual" type="Node2D" parent="." unique_id=347005347]
 

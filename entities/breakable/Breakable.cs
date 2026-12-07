@@ -7,8 +7,8 @@ public partial class Breakable : StaticBody2D
     [Export] private Node2D _visual;
     [Export] private PackedScene _pickupScene;
     [Export] private Godot.Collections.Array<ItemEntry> _drops = new();
-    [Export] private AudioStream _hitSound;
-    [Export] private AudioStream _breakSound;
+    [Export] private AudioStreamRandomizer _hitSound;
+    [Export] private AudioStreamRandomizer _breakSound;
 
     public override void _Ready()
     {

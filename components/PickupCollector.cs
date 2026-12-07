@@ -3,7 +3,7 @@ using Godot;
 public partial class PickupCollector : Area2D
 {
     [Export] private PlayerInventory _inventory;
-    [Export] private AudioStream _pickupSound;
+    [Export] private AudioStreamRandomizer _pickupSound;
 
     public override void _Ready() => AreaEntered += OnAreaEntered;
 

@@ -12,6 +12,11 @@ region = Rect2(0, 0, 16, 48)
 atlas = ExtResource("1_ddwwj")
 region = Rect2(0, 24, 16, 16)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8wajk"]
+random_pitch = 1.0656005
+streams_count = 1
+stream_0/stream = ExtResource("2_q4h6c")
+
 [resource]
 script = ExtResource("1_v28gj")
 HoldDistance = 10.0
@@ -19,6 +24,6 @@ HitboxSize = Vector2(36, 14)
 GripOffset = Vector2(8, 42)
 ArtRotationDegrees = 90
 HeldTexture = SubResource("AtlasTexture_ufopb")
-SwingSound = ExtResource("2_q4h6c")
+SwingSound = SubResource("AudioStreamRandomizer_8wajk")
 Icon = SubResource("AtlasTexture_i5r8b")
 metadata/_custom_type_script = "uid://2sbp0iihrcys"
