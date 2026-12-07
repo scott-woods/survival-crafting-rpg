@@ -3,6 +3,7 @@ using Godot;
 /// <summary>
 /// Component that handles what happens when an object in the environment is inspected
 /// </summary>
+[GlobalClass]
 public partial class Inspectable : Node
 {
     [Signal] public delegate void FinishedEventHandler();

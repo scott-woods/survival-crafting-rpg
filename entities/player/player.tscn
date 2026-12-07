@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dcr12n6362ysm" path="res://components/RecipeBook.cs" id="7_qiwj3"]
 [ext_resource type="Script" uid="uid://bfpli148x64pu" path="res://src/crafting/Recipe.cs" id="8_26q78"]
 [ext_resource type="Resource" uid="uid://40vuimvi6ku1" path="res://data/recipes/wooden_sword_recipe.tres" id="9_bectd"]
+[ext_resource type="Script" uid="uid://bp2upumnjtykx" path="res://components/Health.cs" id="10_wvtmh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ufopb"]
 size = Vector2(7, 5)
@@ -199,3 +200,8 @@ shape = SubResource("CircleShape2D_fkugw")
 script = ExtResource("7_qiwj3")
 _inventory = NodePath("../PlayerInventory")
 _allRecipes = Array[ExtResource("8_26q78")]([ExtResource("9_bectd")])
+
+[node name="Health" type="Node" parent="." unique_id=699142775]
+script = ExtResource("10_wvtmh")
+MaxHealth = 10
+metadata/_custom_type_script = "uid://bp2upumnjtykx"

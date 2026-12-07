@@ -1,5 +1,6 @@
 using Godot;
 
+[GlobalClass]
 public partial class Health : Node
 {
     [Signal] public delegate void ChangedEventHandler(int current, int max);

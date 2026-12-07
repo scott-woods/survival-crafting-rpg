@@ -42,10 +42,11 @@ shape = SubResource("RectangleShape2D_qhvdx")
 [node name="Health" type="Node" parent="." unique_id=287648796]
 script = ExtResource("2_va7om")
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1512433824]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=766837725]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("3_0tlkh")
+metadata/_custom_type_script = "uid://cysp8b144lcr1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1841407880]
 position = Vector2(0, 2)
