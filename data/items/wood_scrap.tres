@@ -3,13 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://bgyr0g6oiwnn8" path="res://assets/art/resources.png" id="1_6mpt1"]
 [ext_resource type="Script" uid="uid://cr23dcnuqbyu5" path="res://src/items/ItemDef.cs" id="1_re7v3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j2m77"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_02y47"]
 atlas = ExtResource("1_6mpt1")
-region = Rect2(66.55236, 66.54672, 11.633636, 9.169373)
+region = Rect2(0, 48, 16, 16)
 
 [resource]
 script = ExtResource("1_re7v3")
 DisplayName = "Wood"
-Icon = SubResource("AtlasTexture_j2m77")
+Icon = SubResource("AtlasTexture_02y47")
 MaxStack = 99
 metadata/_custom_type_script = "uid://cr23dcnuqbyu5"

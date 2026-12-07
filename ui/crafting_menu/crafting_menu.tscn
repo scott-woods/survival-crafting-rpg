@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dcfg6txmba0st"]
 
+[ext_resource type="Theme" uid="uid://bo6ol7ip5pi5h" path="res://ui/theme/default_theme.tres" id="1_rwwgr"]
 [ext_resource type="Script" uid="uid://od84tsydx64t" path="res://ui/crafting_menu/CraftingMenu.cs" id="1_wikgd"]
 [ext_resource type="PackedScene" uid="uid://d0tfmdcvtj5ud" path="res://ui/ingredient_row/ingredient_row.tscn" id="2_2n8w6"]
 
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_rwwgr")
 color = Color(0, 0, 0, 0.32156864)
 script = ExtResource("1_wikgd")
 _ingredientRowScene = ExtResource("2_2n8w6")

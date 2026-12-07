@@ -1,18 +1,30 @@
 [gd_scene format=3 uid="uid://d0tfmdcvtj5ud"]
 
 [ext_resource type="Script" uid="uid://bkrikmwe6oh86" path="res://ui/ingredient_row/IngredientRow.cs" id="1_jg1y5"]
+[ext_resource type="Theme" uid="uid://bo6ol7ip5pi5h" path="res://ui/theme/default_theme.tres" id="1_uv7c3"]
+[ext_resource type="Texture2D" uid="uid://bgyr0g6oiwnn8" path="res://assets/art/resources.png" id="2_yh0im"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oj8d2"]
+atlas = ExtResource("2_yh0im")
+region = Rect2(0, 48, 16, 16)
 
 [node name="IngredientRow" type="HBoxContainer" unique_id=1837568313]
+offset_right = 26.0
+offset_bottom = 23.0
+theme = ExtResource("1_uv7c3")
 script = ExtResource("1_jg1y5")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=912785970]
 unique_name_in_owner = true
 layout_mode = 2
+texture = SubResource("AtlasTexture_oj8d2")
 
 [node name="Name" type="Label" parent="." unique_id=948924951]
 unique_name_in_owner = true
 layout_mode = 2
+text = "Wood"
 
 [node name="Count" type="Label" parent="." unique_id=2056617403]
 unique_name_in_owner = true
 layout_mode = 2
+text = "3"

@@ -9,6 +9,8 @@
 [ext_resource type="Resource" uid="uid://cie84mjtwi5by" path="res://data/items/wood_scrap.tres" id="4_jw4k3"]
 [ext_resource type="AudioStream" uid="uid://cydrtij13l5fl" path="res://assets/audio/sfx/crate_hit.wav" id="5_l4gtx"]
 [ext_resource type="AudioStream" uid="uid://cjkvtmm5252id" path="res://assets/audio/sfx/crate_break.wav" id="6_0uyr1"]
+[ext_resource type="Shader" uid="uid://bryk5xfkd0ee3" path="res://assets/shaders/hit_flash.gdshader" id="7_0uyr1"]
+[ext_resource type="PackedScene" uid="uid://q27fymdwyk7x" path="res://entities/break_effect/break_effect.tscn" id="7_tc3fr"]
 
 [sub_resource type="Resource" id="Resource_j2m77"]
 script = ExtResource("3_xxvby")
@@ -26,13 +28,17 @@ random_pitch = 1.0656005
 streams_count = 1
 stream_0/stream = ExtResource("6_0uyr1")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j3ovn"]
+shader = ExtResource("7_0uyr1")
+shader_parameter/flash = 0.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhvdx"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_66wui"]
 size = Vector2(16, 20)
 
-[node name="Breakable" type="StaticBody2D" unique_id=931254314 node_paths=PackedStringArray("_hurtbox", "_health", "_visual")]
+[node name="Breakable" type="StaticBody2D" unique_id=931254314 node_paths=PackedStringArray("_hurtbox", "_health", "_visual", "_sprite")]
 script = ExtResource("1_ln24u")
 _hurtbox = NodePath("Hurtbox")
 _health = NodePath("Health")
@@ -41,10 +47,13 @@ _pickupScene = ExtResource("2_qhvdx")
 _drops = Array[ExtResource("3_xxvby")]([SubResource("Resource_j2m77")])
 _hitSound = SubResource("AudioStreamRandomizer_8wajk")
 _breakSound = SubResource("AudioStreamRandomizer_45r8x")
+_sprite = NodePath("Visual/Sprite2D")
+_breakEffect = ExtResource("7_tc3fr")
 
 [node name="Visual" type="Node2D" parent="." unique_id=347005347]
 
 [node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1500645804]
+material = SubResource("ShaderMaterial_j3ovn")
 texture = ExtResource("2_66wui")
 region_enabled = true
 region_rect = Rect2(736, 72, 16, 24)

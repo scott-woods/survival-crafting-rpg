@@ -3,20 +3,35 @@ using Godot;
 public partial class PickupCollector : Area2D
 {
     [Export] private PlayerInventory _inventory;
-    [Export] private AudioStreamRandomizer _pickupSound;
+    [Export] private AudioStream _pickupSound;
+    [Export] private float _pullSpeed = 140f;
+    [Export] private float _collectDistance = 5f;
 
-    public override void _Ready() => AreaEntered += OnAreaEntered;
-
-    private void OnAreaEntered(Area2D area)
+    public override void _PhysicsProcess(double delta)
     {
-        if (area is not ItemPickup pickup || pickup.Stack == null) return;
+        foreach (Area2D area in GetOverlappingAreas())
+        {
+            if (area.GetParent() is not ItemPickup pickup || !pickup.CanBeCollected) continue;
 
-        int before = pickup.Stack.Count;
+            pickup.GlobalPosition =
+                pickup.GlobalPosition.MoveToward(GlobalPosition, _pullSpeed * (float)delta);
+
+            if (pickup.GlobalPosition.DistanceTo(GlobalPosition) <= _collectDistance)
+                Collect(pickup);
+        }
+    }
+
+    private void Collect(ItemPickup pickup)
+    {
         ItemStack leftover = _inventory.TryPickup(pickup.Stack);
-        bool collectedAny = leftover == null || leftover.Count < before;
+        if (leftover != null)
+        {
+            pickup.Stack = leftover;
+            pickup.Delay(1f);   // inventory full: leave it alone for a second
+            return;
+        }
 
-        pickup.Stack = leftover;
-        if (collectedAny) Audio.Play(_pickupSound);
-        if (leftover == null) pickup.QueueFree();
+        Audio.Play(_pickupSound);
+        pickup.QueueFree();
     }
 }

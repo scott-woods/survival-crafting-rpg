@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://q27fymdwyk7x"]
+
+[ext_resource type="Script" uid="uid://qhdte8hyyufk" path="res://entities/break_effect/BreakEffect.cs" id="1_jqtp4"]
+
+[sub_resource type="Gradient" id="Gradient_ex85l"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="BreakEffect" type="CPUParticles2D" unique_id=1705333528]
+emitting = false
+amount = 10
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.95
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 100.0
+damping_min = 115.0
+damping_max = 125.0
+color_ramp = SubResource("Gradient_ex85l")
+script = ExtResource("1_jqtp4")

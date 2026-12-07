@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://qxfik3wrdt47" path="res://entities/player/Player.cs" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://bwo837xkctk45" path="res://entities/player/sprites/player_sprite_no_sword.png" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://bth4too4og65v" path="res://entities/player/ShakeCamera.cs" id="3_a1qjk"]
 [ext_resource type="PackedScene" uid="uid://bimbyso2lpyyt" path="res://entities/held_item/held_item.tscn" id="4_lvxji"]
 [ext_resource type="Script" uid="uid://bc4njvt3hsrra" path="res://components/Interactor.cs" id="4_p47bc"]
 [ext_resource type="Script" uid="uid://c2g2a7qle71iu" path="res://entities/player/PlayerInventory.cs" id="5_p47bc"]
@@ -158,6 +159,7 @@ stream_0/stream = ExtResource("7_7thud")
 radius = 12.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1345679283 node_paths=PackedStringArray("_sprite", "_animationPlayer", "_visuals", "_heldItem", "_inventory", "_recipeBook")]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_rkbax")
 _sprite = NodePath("Visuals/Sprite2D")
@@ -184,6 +186,7 @@ hframes = 13
 vframes = 13
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1972934828]
+script = ExtResource("3_a1qjk")
 
 [node name="HeldItem" parent="." unique_id=2003336011 instance=ExtResource("4_lvxji")]
 

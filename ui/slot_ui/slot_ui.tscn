@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://bj87j8v0fcq6"]
 
+[ext_resource type="Theme" uid="uid://bo6ol7ip5pi5h" path="res://ui/theme/default_theme.tres" id="1_giiii"]
 [ext_resource type="Script" uid="uid://665atfat52qw" path="res://ui/slot_ui/SlotUI.cs" id="1_kr2mo"]
+[ext_resource type="Texture2D" uid="uid://bgyr0g6oiwnn8" path="res://assets/art/resources.png" id="2_b0gyp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_072qc"]
+atlas = ExtResource("2_b0gyp")
+region = Rect2(0, 48, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hx5n"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -16,6 +22,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 20.0
 offset_bottom = 20.0
+theme = ExtResource("1_giiii")
 script = ExtResource("1_kr2mo")
 _icon = NodePath("MarginContainer/Icon")
 _count = NodePath("Count")
@@ -47,6 +54,7 @@ theme_override_constants/margin_bottom = 2
 [node name="Icon" type="TextureRect" parent="MarginContainer" unique_id=2131385547]
 layout_mode = 2
 mouse_filter = 2
+texture = SubResource("AtlasTexture_072qc")
 expand_mode = 1
 stretch_mode = 5
 
@@ -61,6 +69,7 @@ offset_left = -40.0
 offset_top = -23.0
 grow_horizontal = 0
 grow_vertical = 0
+text = "3"
 horizontal_alignment = 2
 
 [node name="Highlight" type="Panel" parent="." unique_id=1139745505]
