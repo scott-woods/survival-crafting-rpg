@@ -186,6 +186,7 @@ hframes = 13
 vframes = 13
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1972934828]
+position_smoothing_speed = 10.0
 script = ExtResource("3_a1qjk")
 
 [node name="HeldItem" parent="." unique_id=2003336011 instance=ExtResource("4_lvxji")]
