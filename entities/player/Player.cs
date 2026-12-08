@@ -13,6 +13,9 @@ public partial class Player : CharacterBody2D
     [Export] private PlayerInventory _inventory;
     [Export] private RecipeBook _recipeBook;
 
+    [Export] private float _walkSpeed = 60f;
+    [Export] private float _runSpeed = 100f;
+
     public Vector2 Facing { get; private set; } = Vector2.Down;
 
     public override void _Ready()
@@ -26,10 +29,13 @@ public partial class Player : CharacterBody2D
         float dt = (float)delta;
         Vector2 input = Input.GetVector("left", "right", "up", "down");
 
+        bool running = Input.IsActionPressed("run");
+        float speed = running ? _runSpeed : _walkSpeed;
+        
         if (input != Vector2.Zero)
         {
             Facing = input;
-            Velocity = Velocity.MoveToward(input * MaxSpeed, Acceleration * dt);
+            Velocity = Velocity.MoveToward(input * speed, Acceleration * dt);
         }
         else
         {
@@ -37,12 +43,20 @@ public partial class Player : CharacterBody2D
         }
 
         MoveAndSlide();
-        UpdateAnimation(input);
+        UpdateAnimation(input, running);
     }
 
-    private void UpdateAnimation(Vector2 input)
+    private void UpdateAnimation(Vector2 input, bool running)
     {
-        string state = input == Vector2.Zero ? "idle" : "walk";
+        string state = "idle";
+        if (input != Vector2.Zero)
+        {
+            state = "walk";
+            if (running)
+            {
+                state = "run";
+            }
+        }
         string dir = GetDirectionName(Facing);
 
         if (dir == "side")
