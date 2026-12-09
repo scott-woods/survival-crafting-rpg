@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bfpli148x64pu" path="res://src/crafting/Recipe.cs" id="8_26q78"]
 [ext_resource type="Resource" uid="uid://40vuimvi6ku1" path="res://data/recipes/wooden_sword_recipe.tres" id="9_bectd"]
 [ext_resource type="Script" uid="uid://bp2upumnjtykx" path="res://components/Health.cs" id="10_wvtmh"]
+[ext_resource type="Script" uid="uid://chajajpar1vqm" path="res://components/Stamina.cs" id="13_j3ovn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ufopb"]
 size = Vector2(7, 5)
@@ -212,7 +213,7 @@ stream_0/stream = ExtResource("7_7thud")
 [sub_resource type="CircleShape2D" id="CircleShape2D_fkugw"]
 radius = 12.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1345679283 node_paths=PackedStringArray("_sprite", "_animationPlayer", "_visuals", "_heldItem", "_inventory", "_recipeBook")]
+[node name="Player" type="CharacterBody2D" unique_id=1345679283 node_paths=PackedStringArray("_sprite", "_animationPlayer", "_visuals", "_heldItem", "_inventory", "_recipeBook", "_stamina")]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_rkbax")
@@ -222,6 +223,7 @@ _visuals = NodePath("Visuals")
 _heldItem = NodePath("HeldItem")
 _inventory = NodePath("PlayerInventory")
 _recipeBook = NodePath("RecipeBook")
+_stamina = NodePath("Stamina")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690221601]
 position = Vector2(0.5, 0.5)
@@ -270,3 +272,7 @@ _allRecipes = Array[ExtResource("8_26q78")]([ExtResource("9_bectd")])
 script = ExtResource("10_wvtmh")
 MaxHealth = 10
 metadata/_custom_type_script = "uid://bp2upumnjtykx"
+
+[node name="Stamina" type="Node" parent="." unique_id=1453091401]
+script = ExtResource("13_j3ovn")
+metadata/_custom_type_script = "uid://chajajpar1vqm"

@@ -54,9 +54,10 @@ position = Vector2(32, 56)
 [node name="Overhead" type="TileMapLayer" parent="." unique_id=1000161217]
 z_index = 5
 
-[node name="Hud" parent="." unique_id=279177133 node_paths=PackedStringArray("_playerInventory", "_recipeBook") instance=ExtResource("4_54lia")]
+[node name="Hud" parent="." unique_id=279177133 node_paths=PackedStringArray("_playerInventory", "_recipeBook", "_stamina") instance=ExtResource("4_54lia")]
 _playerInventory = NodePath("../YSort/Player/PlayerInventory")
 _recipeBook = NodePath("../YSort/Player/RecipeBook")
 _sounds = ExtResource("5_q1nhi")
+_stamina = NodePath("../YSort/Player/Stamina")
 
 [editable path="YSort/Player"]

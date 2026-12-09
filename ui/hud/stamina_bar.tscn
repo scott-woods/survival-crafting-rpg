@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dvsd1xy5doa8t"]
+
+[ext_resource type="Script" uid="uid://bfug8gnspsbbh" path="res://ui/hud/StaminaBar.cs" id="1_t0ah1"]
+
+[node name="StaminaBar" type="Control" unique_id=1734916640 node_paths=PackedStringArray("_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_t0ah1")
+_bar = NodePath("ProgressBar")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1433323424]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 5.0
+mouse_filter = 2
+show_percentage = false

@@ -42,6 +42,11 @@ public partial class WeaponDef : ItemDef
     /// <summary>Movement speed multiplier during recovery.</summary>
     [Export] public float RecoveryMoveScale { get; set; } = 0.7f;
 
+    [ExportGroup("Stamina")]
+    /// <summary>A swing can only start if the player has at least this much.</summary>
+    [Export] public float StaminaCost { get; set; } = 12f;
+    [Export] public float FinisherStaminaCost { get; set; } = 20f;
+
     [ExportGroup("Impact")]
     /// <summary>Scales hit-stop and camera shake on whatever gets hit.</summary>
     [Export] public float Impact { get; set; } = 1f;

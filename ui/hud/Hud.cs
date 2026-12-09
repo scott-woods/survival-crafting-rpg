@@ -12,6 +12,8 @@ public partial class Hud : CanvasLayer
     [Export] private InventoryGrid _containerGrid;
     [Export] private RecipeBook _recipeBook;
     [Export] private UiSounds _sounds;
+    [Export] private Stamina _stamina;
+    [Export] private StaminaBar _staminaBar;
 
     private CraftingMenu _craftingMenu;
     private ItemStack _held;
@@ -28,6 +30,8 @@ public partial class Hud : CanvasLayer
 
         _hotbarGrid.SlotClicked += OnSlotClicked;
         _backpackGrid.SlotClicked += OnSlotClicked;
+
+        if (_staminaBar != null && _stamina != null) _staminaBar.Bind(_stamina);
 
         _cursor.ConfigureAsCursor();
         _cursor.Visible = false;

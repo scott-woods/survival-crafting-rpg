@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bj87j8v0fcq6" path="res://ui/slot_ui/slot_ui.tscn" id="3_c45xl"]
 [ext_resource type="PackedScene" uid="uid://dcfg6txmba0st" path="res://ui/crafting_menu/crafting_menu.tscn" id="3_w75iv"]
 [ext_resource type="PackedScene" uid="uid://dc8ybbok0fu4v" path="res://ui/dialogue_box/dialogue_box.tscn" id="5_imuuq"]
+[ext_resource type="PackedScene" uid="uid://dvsd1xy5doa8t" path="res://ui/hud/stamina_bar.tscn" id="6_kwc50"]
 
-[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid")]
+[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid", "_staminaBar")]
 script = ExtResource("1_4d6w6")
 _hotbarGrid = NodePath("HotbarGrid")
 _backpackGrid = NodePath("Menu/CenterContainer/VBoxContainer/BackpackPanel/BackpackGrid")
@@ -14,6 +15,7 @@ _menu = NodePath("Menu")
 _cursor = NodePath("SlotUI")
 _containerPanel = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel")
 _containerGrid = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel/ContainerGrid")
+_staminaBar = NodePath("StaminaBar")
 
 [node name="Menu" type="ColorRect" parent="." unique_id=633141340]
 anchors_preset = 15
@@ -65,3 +67,14 @@ unique_name_in_owner = true
 
 [node name="DialogueBox" parent="." unique_id=2027051583 instance=ExtResource("5_imuuq")]
 unique_name_in_owner = true
+
+[node name="StaminaBar" parent="." unique_id=1734916640 instance=ExtResource("6_kwc50")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 211.0
+offset_top = 226.0
+offset_right = 211.0
+offset_bottom = 226.0
+grow_horizontal = 1
+grow_vertical = 1

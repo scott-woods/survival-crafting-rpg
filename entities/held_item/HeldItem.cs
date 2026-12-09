@@ -98,7 +98,7 @@ public partial class HeldItem : Node2D
         _pivot.Rotation = aim;
         _sprite.Scale = new Vector2(Mathf.Abs(aim) > Mathf.Pi / 2f ? -1f : 1f, 1f);
 
-        if ((_attackHeld || _inputBuffer > 0f) && _cooldown <= 0f) StartSwing(aim);
+        if ((_attackHeld || _inputBuffer > 0f) && _cooldown <= 0f && CanAffordSwing()) StartSwing(aim);
     }
 
     public override void _Draw()
@@ -136,6 +136,11 @@ public partial class HeldItem : Node2D
         DrawColoredPolygon(points, color);
     }
 
+    private float NextSwingCost() =>
+        _comboStep >= _weapon.ComboLength - 1 ? _weapon.FinisherStaminaCost : _weapon.StaminaCost;
+
+    private bool CanAffordSwing() => _player?.Stamina == null || _player.Stamina.Has(NextSwingCost());
+
     private float GetAimAngle() => (GetGlobalMousePosition() - GlobalPosition).Angle();
 
     // A swing is windup (pull back, telegraphs) -> strike (very fast, hitbox live)
@@ -147,6 +152,7 @@ public partial class HeldItem : Node2D
         _inputBuffer = 0f;
         _swinging = true;
         _finisher = _comboStep >= _weapon.ComboLength - 1;
+        _player?.Stamina?.Spend(NextSwingCost());
         _hitThisSwing.Clear();
         _swingDir = -_swingDir;
 

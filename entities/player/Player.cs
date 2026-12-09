@@ -13,6 +13,9 @@ public partial class Player : CharacterBody2D
     [Export] private PlayerInventory _inventory;
     [Export] private RecipeBook _recipeBook;
 
+    [Export] private Stamina _stamina;
+    [Export] private float _sprintStaminaPerSecond = 20f;
+
     [Export] private float _walkSpeed = 60f;
     [Export] private float _runSpeed = 100f;
 
@@ -20,6 +23,8 @@ public partial class Player : CharacterBody2D
     public float MoveScale { get; set; } = 1f;
 
     private bool _facingLocked;
+
+    public Stamina Stamina => _stamina;
 
     public Vector2 Facing { get; private set; } = Vector2.Down;
 
@@ -34,7 +39,9 @@ public partial class Player : CharacterBody2D
         float dt = (float)delta;
         Vector2 input = Input.GetVector("left", "right", "up", "down");
 
-        bool running = Input.IsActionPressed("run");
+        bool running = Input.IsActionPressed("run") && input != Vector2.Zero
+                       && (_stamina == null || _stamina.CanSprint);
+        if (running) _stamina?.Spend(_sprintStaminaPerSecond * dt);
         float speed = (running ? _runSpeed : _walkSpeed) * MoveScale;
         
         if (input != Vector2.Zero)
