@@ -14,6 +14,7 @@ public partial class Hud : CanvasLayer
     [Export] private UiSounds _sounds;
     [Export] private Stamina _stamina;
     [Export] private StaminaBar _staminaBar;
+    [Export] private Control _bottomHud;   // hotbar + stamina; hidden while talking
 
     private CraftingMenu _craftingMenu;
     private ItemStack _held;
@@ -74,6 +75,8 @@ public partial class Hud : CanvasLayer
 
     public override void _Process(double delta)
     {
+        if (_bottomHud != null) _bottomHud.Visible = !_dialogueBox.IsActive;
+
         if (_cursor.Visible)
             _cursor.GlobalPosition = _cursor.GetGlobalMousePosition() - _cursor.Size / 2f;
     }

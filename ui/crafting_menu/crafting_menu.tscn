@@ -26,71 +26,86 @@ grow_vertical = 2
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1905011506]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1246524272]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer" unique_id=1975399154]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=1770953896]
-custom_minimum_size = Vector2(90, 110)
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=411050627]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Crafting"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1246524272]
 layout_mode = 2
 
-[node name="RecipeList" type="VBoxContainer" parent="CenterContainer/PanelContainer/HBoxContainer/ScrollContainer" unique_id=423740836]
+[node name="ScrollContainer" type="ScrollContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1770953896]
+custom_minimum_size = Vector2(100, 120)
+layout_mode = 2
+
+[node name="RecipeList" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/ScrollContainer" unique_id=423740836]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="EmptyLabel" type="Label" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=1246677492]
+[node name="VSeparator" type="VSeparator" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1196177408]
+layout_mode = 2
+
+[node name="EmptyLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1246677492]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 text = "No recipes known yet"
 
-[node name="Detail" type="VBoxContainer" parent="CenterContainer/PanelContainer/HBoxContainer" unique_id=228376984]
+[node name="Detail" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=228376984]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(150, 0)
+custom_minimum_size = Vector2(150, 110)
 layout_mode = 2
 
-[node name="RecipeName" type="Label" parent="CenterContainer/PanelContainer/HBoxContainer/Detail" unique_id=2101339914]
+[node name="RecipeName" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail" unique_id=2101339914]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/HBoxContainer/Detail" unique_id=420506463]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail" unique_id=420506463]
 layout_mode = 2
 
-[node name="OutputIcon" type="TextureRect" parent="CenterContainer/PanelContainer/HBoxContainer/Detail/HBoxContainer" unique_id=880933585]
+[node name="OutputIcon" type="TextureRect" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail/HBoxContainer" unique_id=880933585]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
+stretch_mode = 3
 
-[node name="OutputLabel" type="Label" parent="CenterContainer/PanelContainer/HBoxContainer/Detail/HBoxContainer" unique_id=1679656342]
+[node name="OutputLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail/HBoxContainer" unique_id=1679656342]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="IngredientRows" type="VBoxContainer" parent="CenterContainer/PanelContainer/HBoxContainer/Detail" unique_id=176330562]
+[node name="IngredientRows" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail" unique_id=176330562]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/HBoxContainer/Detail" unique_id=237049774]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail" unique_id=237049774]
 layout_mode = 2
+alignment = 1
 
-[node name="MinusButton" type="Button" parent="CenterContainer/PanelContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=1878982120]
+[node name="MinusButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=1878982120]
 unique_name_in_owner = true
 layout_mode = 2
 text = "-"
 
-[node name="QuantityLabel" type="Label" parent="CenterContainer/PanelContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=145435128]
+[node name="QuantityLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=145435128]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="PlusButton" type="Button" parent="CenterContainer/PanelContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=835222735]
+[node name="PlusButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=835222735]
 unique_name_in_owner = true
 layout_mode = 2
 text = "+"
 
-[node name="MaxButton" type="Button" parent="CenterContainer/PanelContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=990990428]
+[node name="MaxButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail/HBoxContainer2" unique_id=990990428]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Max"
 
-[node name="CraftButton" type="Button" parent="CenterContainer/PanelContainer/HBoxContainer/Detail" unique_id=1292219447]
+[node name="CraftButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/Detail" unique_id=1292219447]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 10
 text = "Craft"

@@ -1,21 +1,23 @@
 [gd_scene format=3 uid="uid://ch888p4xp61fr"]
 
 [ext_resource type="Script" uid="uid://iydrj8pcar0f" path="res://ui/hud/Hud.cs" id="1_4d6w6"]
+[ext_resource type="Theme" uid="uid://bo6ol7ip5pi5h" path="res://ui/theme/default_theme.tres" id="2_o2lis"]
 [ext_resource type="PackedScene" uid="uid://dkby2cix8v5c2" path="res://ui/inventory/inventory_grid.tscn" id="2_w75iv"]
 [ext_resource type="PackedScene" uid="uid://bj87j8v0fcq6" path="res://ui/slot_ui/slot_ui.tscn" id="3_c45xl"]
 [ext_resource type="PackedScene" uid="uid://dcfg6txmba0st" path="res://ui/crafting_menu/crafting_menu.tscn" id="3_w75iv"]
 [ext_resource type="PackedScene" uid="uid://dc8ybbok0fu4v" path="res://ui/dialogue_box/dialogue_box.tscn" id="5_imuuq"]
 [ext_resource type="PackedScene" uid="uid://dvsd1xy5doa8t" path="res://ui/hud/stamina_bar.tscn" id="6_kwc50"]
 
-[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid", "_staminaBar")]
+[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid", "_staminaBar", "_bottomHud")]
 script = ExtResource("1_4d6w6")
-_hotbarGrid = NodePath("HotbarGrid")
-_backpackGrid = NodePath("Menu/CenterContainer/VBoxContainer/BackpackPanel/BackpackGrid")
+_hotbarGrid = NodePath("BottomHud/VBoxContainer/HotbarGrid")
+_backpackGrid = NodePath("Menu/CenterContainer/VBoxContainer/BackpackPanel/VBoxContainer/BackpackGrid")
 _menu = NodePath("Menu")
 _cursor = NodePath("SlotUI")
 _containerPanel = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel")
-_containerGrid = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel/ContainerGrid")
-_staminaBar = NodePath("StaminaBar")
+_containerGrid = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel/VBoxContainer/ContainerGrid")
+_staminaBar = NodePath("BottomHud/VBoxContainer/StaminaBar")
+_bottomHud = NodePath("BottomHud")
 
 [node name="Menu" type="ColorRect" parent="." unique_id=633141340]
 anchors_preset = 15
@@ -23,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_o2lis")
 color = Color(0, 0, 0, 0.3529412)
 
 [node name="CenterContainer" type="CenterContainer" parent="Menu" unique_id=38769056]
@@ -41,40 +44,62 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[node name="ContainerGrid" parent="Menu/CenterContainer/VBoxContainer/ContainerPanel" unique_id=925414631 instance=ExtResource("2_w75iv")]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/CenterContainer/VBoxContainer/ContainerPanel" unique_id=1018605929]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Menu/CenterContainer/VBoxContainer/ContainerPanel/VBoxContainer" unique_id=104588792]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Chest"
+
+[node name="ContainerGrid" parent="Menu/CenterContainer/VBoxContainer/ContainerPanel/VBoxContainer" unique_id=925414631 instance=ExtResource("2_w75iv")]
 layout_mode = 2
 
 [node name="BackpackPanel" type="PanelContainer" parent="Menu/CenterContainer/VBoxContainer" unique_id=437715288]
 layout_mode = 2
 
-[node name="BackpackGrid" parent="Menu/CenterContainer/VBoxContainer/BackpackPanel" unique_id=591974732 instance=ExtResource("2_w75iv")]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/CenterContainer/VBoxContainer/BackpackPanel" unique_id=1071067937]
 layout_mode = 2
 
-[node name="HotbarGrid" parent="." unique_id=1125971290 instance=ExtResource("2_w75iv")]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_horizontal = 3
+[node name="Label" type="Label" parent="Menu/CenterContainer/VBoxContainer/BackpackPanel/VBoxContainer" unique_id=1109414399]
+layout_mode = 2
+theme_type_variation = &"HeadingLabel"
+text = "Backpack"
+
+[node name="BackpackGrid" parent="Menu/CenterContainer/VBoxContainer/BackpackPanel/VBoxContainer" unique_id=591974732 instance=ExtResource("2_w75iv")]
+layout_mode = 2
 
 [node name="CraftingMenu" parent="." unique_id=1672271716 instance=ExtResource("3_w75iv")]
 unique_name_in_owner = true
 
 [node name="SlotUI" parent="." unique_id=1880761991 instance=ExtResource("3_c45xl")]
+custom_minimum_size = Vector2(20, 20)
+offset_right = 20.0
+offset_bottom = 20.0
 
 [node name="DialogueBox" parent="." unique_id=2027051583 instance=ExtResource("5_imuuq")]
 unique_name_in_owner = true
 
-[node name="StaminaBar" parent="." unique_id=1734916640 instance=ExtResource("6_kwc50")]
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 211.0
-offset_top = 226.0
-offset_right = 211.0
-offset_bottom = 226.0
-grow_horizontal = 1
-grow_vertical = 1
+[node name="BottomHud" type="MarginContainer" parent="." unique_id=902691901]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BottomHud" unique_id=1178624499]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 2
+
+[node name="StaminaBar" parent="BottomHud/VBoxContainer" unique_id=1734916640 instance=ExtResource("6_kwc50")]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="HotbarGrid" parent="BottomHud/VBoxContainer" unique_id=1125971290 instance=ExtResource("2_w75iv")]
+layout_mode = 2
+size_flags_horizontal = 3

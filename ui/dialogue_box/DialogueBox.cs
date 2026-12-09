@@ -26,6 +26,11 @@ public partial class DialogueBox : Control
         _continueMarker = GetNode<Control>("%ContinueMarker");
 
         ProcessMode = ProcessModeEnum.Always;   // keeps running while the tree is paused
+
+        // The tree is paused during dialogue, so this tween must ignore pausing.
+        CreateTween().SetLoops().SetPauseMode(Tween.TweenPauseMode.Process)
+            .TweenProperty(_continueMarker, "modulate:a", 0.25f, 0.45f)
+            .From(1f).SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
         Visible = false;
     }
 

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dithsfuniwr65" path="res://ui/dialogue_box/DialogueBox.cs" id="1_jrjoh"]
 [ext_resource type="Theme" uid="uid://bo6ol7ip5pi5h" path="res://ui/theme/default_theme.tres" id="1_sevmr"]
-[ext_resource type="Texture2D" uid="uid://dkqhs6rb33t6o" path="res://assets/art/icon.svg" id="2_3crnl"]
 
 [node name="DialogueBox" type="Control" unique_id=2027051583]
 layout_mode = 3
@@ -34,11 +33,13 @@ mouse_filter = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer" unique_id=2127746391]
 layout_mode = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=1683879810]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=1636616117]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="MarginContainer/PanelContainer/HBoxContainer/PanelContainer" unique_id=1683879810]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-texture = ExtResource("2_3crnl")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/HBoxContainer" unique_id=464434264]
 layout_mode = 2
@@ -47,6 +48,7 @@ size_flags_horizontal = 3
 [node name="SpeakerName" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1419443974]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"HeadingLabel"
 text = "Name"
 
 [node name="Text" type="RichTextLabel" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=1346160182]
@@ -60,5 +62,6 @@ scroll_active = false
 [node name="ContinueMarker" type="Label" parent="MarginContainer/PanelContainer/HBoxContainer/VBoxContainer" unique_id=274059578]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"MutedLabel"
 text = "▼"
 horizontal_alignment = 2
