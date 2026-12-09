@@ -32,8 +32,8 @@ public partial class Breakable : StaticBody2D
     {
         _health.TakeDamage(hit.Damage);
 
-        Juice.HitStop(_health.IsDead ? 0.08f : 0.04f);
-        Juice.ShakeCamera(_health.IsDead ? 0.35f : 0.15f);
+        Juice.HitStop((_health.IsDead ? 0.08f : 0.04f) * hit.Impact);
+        Juice.ShakeCamera(Mathf.Min((_health.IsDead ? 0.35f : 0.15f) * hit.Impact, 1f));
 
         if (_health.IsDead) return;   // Break() takes it from here
 

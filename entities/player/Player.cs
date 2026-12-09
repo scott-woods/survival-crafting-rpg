@@ -16,6 +16,11 @@ public partial class Player : CharacterBody2D
     [Export] private float _walkSpeed = 60f;
     [Export] private float _runSpeed = 100f;
 
+    /// <summary>Movement speed multiplier; the held weapon lowers this while swinging.</summary>
+    public float MoveScale { get; set; } = 1f;
+
+    private bool _facingLocked;
+
     public Vector2 Facing { get; private set; } = Vector2.Down;
 
     public override void _Ready()
@@ -30,11 +35,11 @@ public partial class Player : CharacterBody2D
         Vector2 input = Input.GetVector("left", "right", "up", "down");
 
         bool running = Input.IsActionPressed("run");
-        float speed = running ? _runSpeed : _walkSpeed;
+        float speed = (running ? _runSpeed : _walkSpeed) * MoveScale;
         
         if (input != Vector2.Zero)
         {
-            Facing = input;
+            if (!_facingLocked) Facing = input;
             Velocity = Velocity.MoveToward(input * speed, Acceleration * dt);
         }
         else
@@ -45,6 +50,18 @@ public partial class Player : CharacterBody2D
         MoveAndSlide();
         UpdateAnimation(input, running);
     }
+
+    /// <summary>One-off velocity kick, e.g. an attack lunge. Friction/acceleration bleed it off.</summary>
+    public void Impulse(Vector2 velocity) => Velocity += velocity;
+
+    /// <summary>Face a direction regardless of movement input, e.g. while swinging a weapon.</summary>
+    public void LockFacing(Vector2 direction)
+    {
+        Facing = direction;
+        _facingLocked = true;
+    }
+
+    public void UnlockFacing() => _facingLocked = false;
 
     private void UpdateAnimation(Vector2 input, bool running)
     {
