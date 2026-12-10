@@ -76,26 +76,7 @@ public partial class Breakable : StaticBody2D
             parent.AddChild(effect);
         }
 
-        foreach (ItemEntry entry in _drops)
-        {
-            if (entry?.Item == null) continue;
-            for (int i = 0; i < entry.Count; i++)
-                SpawnPickup(entry.Item, parent, origin);
-        }
-
+        Loot.Drop(_pickupScene, _drops, parent, origin);
         QueueFree();
-    }
-
-    private void SpawnPickup(ItemDef item, Node2D parent, Vector2 origin)
-    {
-        var pickup = _pickupScene.Instantiate<ItemPickup>();
-        pickup.Stack = new ItemStack(item, 1);
-        pickup.Position = origin;
-        parent.AddChild(pickup);
-
-        float angle = GD.Randf() * Mathf.Tau;
-        float speed = 25f + GD.Randf() * 30f;
-        float lift = 110f + GD.Randf() * 40f;
-        pickup.Launch(Vector2.FromAngle(angle) * speed, lift);
     }
 }

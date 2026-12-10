@@ -13,6 +13,8 @@ public partial class Hud : CanvasLayer
     [Export] private RecipeBook _recipeBook;
     [Export] private UiSounds _sounds;
     [Export] private Stamina _stamina;
+    [Export] private Health _health;
+    [Export] private HealthBar _healthBar;
     [Export] private StaminaBar _staminaBar;
     [Export] private Control _bottomHud;   // hotbar + stamina; hidden while talking
 
@@ -33,6 +35,7 @@ public partial class Hud : CanvasLayer
         _backpackGrid.SlotClicked += OnSlotClicked;
 
         if (_staminaBar != null && _stamina != null) _staminaBar.Bind(_stamina);
+        if (_healthBar != null && _health != null) _healthBar.Bind(_health);
 
         _cursor.ConfigureAsCursor();
         _cursor.Visible = false;

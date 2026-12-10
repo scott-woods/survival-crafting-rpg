@@ -98,6 +98,8 @@ public partial class HeldItem : Node2D
         _pivot.Rotation = aim;
         _sprite.Scale = new Vector2(Mathf.Abs(aim) > Mathf.Pi / 2f ? -1f : 1f, 1f);
 
+        if (_player is { CanAct: false }) return;
+
         if ((_attackHeld || _inputBuffer > 0f) && _cooldown <= 0f && CanAffordSwing()) StartSwing(aim);
     }
 
@@ -265,6 +267,15 @@ public partial class HeldItem : Node2D
             _comboStep++;
             _comboTimer = _weapon.ComboWindow;
         }
+    }
+
+    /// <summary>Aborts any swing in progress, e.g. when the wielder is hit.</summary>
+    public void Interrupt()
+    {
+        _inputBuffer = 0f;
+        _comboStep = 0;
+        _comboTimer = 0f;
+        CancelSwing();
     }
 
     private void CancelSwing()

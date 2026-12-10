@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://dcfg6txmba0st" path="res://ui/crafting_menu/crafting_menu.tscn" id="3_w75iv"]
 [ext_resource type="PackedScene" uid="uid://dc8ybbok0fu4v" path="res://ui/dialogue_box/dialogue_box.tscn" id="5_imuuq"]
 [ext_resource type="PackedScene" uid="uid://dvsd1xy5doa8t" path="res://ui/hud/stamina_bar.tscn" id="6_kwc50"]
+[ext_resource type="PackedScene" path="res://ui/hud/health_bar.tscn" id="7_health"]
 
-[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid", "_staminaBar", "_bottomHud")]
+[node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid", "_healthBar", "_staminaBar", "_bottomHud")]
 script = ExtResource("1_4d6w6")
 _hotbarGrid = NodePath("BottomHud/VBoxContainer/HotbarGrid")
 _backpackGrid = NodePath("Menu/CenterContainer/VBoxContainer/BackpackPanel/VBoxContainer/BackpackGrid")
@@ -16,6 +17,7 @@ _menu = NodePath("Menu")
 _cursor = NodePath("SlotUI")
 _containerPanel = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel")
 _containerGrid = NodePath("Menu/CenterContainer/VBoxContainer/ContainerPanel/VBoxContainer/ContainerGrid")
+_healthBar = NodePath("BottomHud/VBoxContainer/HealthBar")
 _staminaBar = NodePath("BottomHud/VBoxContainer/StaminaBar")
 _bottomHud = NodePath("BottomHud")
 
@@ -79,6 +81,7 @@ offset_bottom = 20.0
 
 [node name="DialogueBox" parent="." unique_id=2027051583 instance=ExtResource("5_imuuq")]
 unique_name_in_owner = true
+visible = false
 
 [node name="BottomHud" type="MarginContainer" parent="." unique_id=902691901]
 anchors_preset = 15
@@ -95,8 +98,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 2
 
+[node name="HealthBar" parent="BottomHud/VBoxContainer" unique_id=1800000003 instance=ExtResource("7_health")]
+layout_mode = 2
+
 [node name="StaminaBar" parent="BottomHud/VBoxContainer" unique_id=1734916640 instance=ExtResource("6_kwc50")]
-custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 size_flags_horizontal = 1
 

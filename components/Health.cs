@@ -13,6 +13,14 @@ public partial class Health : Node
 
     public override void _Ready() => Current = MaxHealth;
 
+    /// <summary>Sets the maximum and refills; for data-driven owners that learn their max after _Ready.</summary>
+    public void Initialize(int max)
+    {
+        MaxHealth = max;
+        Current = max;
+        EmitSignal(SignalName.Changed, Current, MaxHealth);
+    }
+
     public void TakeDamage(int amount)
     {
         if (IsDead || amount <= 0) return;

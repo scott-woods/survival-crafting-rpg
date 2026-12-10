@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EnemyDef" format=3 uid="uid://ct1uvycijeagf"]
+
+[ext_resource type="Script" uid="uid://dejmhn3gggrnl" path="res://src/enemies/EnemyDef.cs" id="1_def"]
+[ext_resource type="AudioStream" uid="uid://gqorys15c5bf" path="res://assets/audio/sfx/slime_windup.wav" id="2_windup"]
+[ext_resource type="AudioStream" uid="uid://cxp13sl8jc6av" path="res://assets/audio/sfx/slime_attack.wav" id="3_attack"]
+[ext_resource type="Script" uid="uid://dfyuhb10q15fb" path="res://src/items/ItemEntry.cs" id="3_ekkkr"]
+[ext_resource type="AudioStream" uid="uid://turnehy327y0" path="res://assets/audio/sfx/slime_hurt.wav" id="4_hurt"]
+[ext_resource type="Resource" uid="uid://4d47ywtkdkix" path="res://data/items/goop.tres" id="4_pmp7f"]
+[ext_resource type="AudioStream" uid="uid://bkwf4bkmsq3ru" path="res://assets/audio/sfx/slime_death.wav" id="5_death"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_attack"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("3_attack")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_death"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("5_death")
+
+[sub_resource type="Resource" id="Resource_e5c25"]
+script = ExtResource("3_ekkkr")
+Item = ExtResource("4_pmp7f")
+Count = 3
+metadata/_custom_type_script = "uid://dfyuhb10q15fb"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hurt"]
+random_pitch = 1.15
+streams_count = 1
+stream_0/stream = ExtResource("4_hurt")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_windup"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("2_windup")
+
+[resource]
+script = ExtResource("1_def")
+DisplayName = "Slime"
+MaxHealth = 4
+WindupSound = SubResource("AudioStreamRandomizer_windup")
+AttackSound = SubResource("AudioStreamRandomizer_attack")
+HurtSound = SubResource("AudioStreamRandomizer_hurt")
+DeathSound = SubResource("AudioStreamRandomizer_death")
+Drops = Array[ExtResource("3_ekkkr")]([SubResource("Resource_e5c25")])

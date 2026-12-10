@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://4d47ywtkdkix"]
+
+[ext_resource type="Texture2D" uid="uid://bgyr0g6oiwnn8" path="res://assets/art/resources.png" id="1_e5c25"]
+[ext_resource type="Script" uid="uid://cr23dcnuqbyu5" path="res://src/items/ItemDef.cs" id="1_xikst"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5c25"]
+atlas = ExtResource("1_e5c25")
+region = Rect2(32, 112, 16, 16)
+
+[resource]
+script = ExtResource("1_xikst")
+DisplayName = "Goop"
+Icon = SubResource("AtlasTexture_e5c25")
+MaxStack = 99
+metadata/_custom_type_script = "uid://cr23dcnuqbyu5"

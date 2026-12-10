@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://bo6ol7ip5pi5h" path="res://ui/theme/default_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://ui/hud/HealthBar.cs" id="2_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.8196, 0.2980, 0.2980, 1)
+
+[node name="HealthBar" type="Control" unique_id=1800000001 node_paths=PackedStringArray("_bar")]
+custom_minimum_size = Vector2(64, 6)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+size_flags_horizontal = 0
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+_bar = NodePath("ProgressBar")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1800000002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"StaminaBar"
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false

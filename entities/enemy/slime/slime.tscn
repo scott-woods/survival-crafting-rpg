@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://entities/enemy/enemy.tscn" id="1_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/slime.tres" id="2_def"]
+
+[node name="Slime" unique_id=1700000001 instance=ExtResource("1_enemy")]
+Def = ExtResource("2_def")
+
+[node name="Sprite2D" parent="Visual" index="0" unique_id=1600000004]
+modulate = Color(0.5, 1, 0.5, 1)

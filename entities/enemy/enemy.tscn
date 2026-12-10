@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/enemy/Enemy.cs" id="1_enemy"]
+[ext_resource type="Script" path="res://entities/enemy/EnemyStateMachine.cs" id="2_machine"]
+[ext_resource type="Script" path="res://entities/enemy/states/IdleState.cs" id="3_idle"]
+[ext_resource type="Script" path="res://entities/enemy/states/ChaseState.cs" id="4_chase"]
+[ext_resource type="Script" path="res://entities/enemy/states/AttackState.cs" id="5_attack"]
+[ext_resource type="Script" path="res://entities/enemy/states/StaggerState.cs" id="6_stagger"]
+[ext_resource type="Script" path="res://components/Health.cs" id="7_health"]
+[ext_resource type="Script" path="res://components/Hurtbox.cs" id="8_hurtbox"]
+[ext_resource type="Script" path="res://components/Hitbox.cs" id="9_hitbox"]
+[ext_resource type="Texture2D" uid="uid://dkqhs6rb33t6o" path="res://assets/art/icon.svg" id="10_icon"]
+[ext_resource type="Shader" uid="uid://bryk5xfkd0ee3" path="res://assets/shaders/hit_flash.gdshader" id="11_flash"]
+[ext_resource type="PackedScene" uid="uid://bop3omdbihdkd" path="res://entities/item_pickup/item_pickup.tscn" id="12_pickup"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
+shader = ExtResource("11_flash")
+shader_parameter/flash = 0.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 10.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1600000001 node_paths=PackedStringArray("_machine", "_hurtbox", "_hitbox", "_health", "_visual", "_sprite")]
+collision_layer = 64
+collision_mask = 65
+motion_mode = 1
+script = ExtResource("1_enemy")
+_machine = NodePath("StateMachine")
+_hurtbox = NodePath("Hurtbox")
+_hitbox = NodePath("Hitbox")
+_health = NodePath("Health")
+_visual = NodePath("Visual")
+_sprite = NodePath("Visual/Sprite2D")
+_pickupScene = ExtResource("12_pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1600000002]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1600000003]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1600000004]
+material = SubResource("ShaderMaterial_flash")
+position = Vector2(0, -8)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("10_icon")
+
+[node name="Health" type="Node" parent="." unique_id=1600000005]
+script = ExtResource("7_health")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1600000006]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("8_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1600000007]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1600000008]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("9_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1600000009]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_hit")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1600000010 node_paths=PackedStringArray("_initialState")]
+script = ExtResource("2_machine")
+_initialState = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=1600000011]
+script = ExtResource("3_idle")
+
+[node name="ChaseState" type="Node" parent="StateMachine" unique_id=1600000012]
+script = ExtResource("4_chase")
+
+[node name="AttackState" type="Node" parent="StateMachine" unique_id=1600000013]
+script = ExtResource("5_attack")
+
+[node name="StaggerState" type="Node" parent="StateMachine" unique_id=1600000014]
+script = ExtResource("6_stagger")
