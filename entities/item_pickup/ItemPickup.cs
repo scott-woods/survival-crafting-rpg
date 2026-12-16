@@ -2,6 +2,8 @@ using Godot;
 
 public partial class ItemPickup : CharacterBody2D
 {
+    public const string Group = "pickups";
+
     private const float Gravity = 450f;
     private const float Restitution = 0.45f;
     private const float BounceThreshold = 40f;
@@ -24,6 +26,7 @@ public partial class ItemPickup : CharacterBody2D
 
     public override void _Ready()
     {
+        AddToGroup(Group);
         _sprite.Texture = Stack?.Def.Icon;
         _delay = _pickupDelay;
     }

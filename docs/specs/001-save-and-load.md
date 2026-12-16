@@ -1,5 +1,5 @@
 # 001: Save and load (single save)
-Status: approved
+Status: done
 
 ## What the player experiences
 Quit whenever you like. Next launch, you're where you left off, with your things, and the world
@@ -12,8 +12,8 @@ the last save, and never leaves a broken or half-written save.
 
 **What is restored**
 - Player position, facing, health and selected hotbar slot.
-- Hotbar and backpack, slot for slot. An item held on the cursor is saved into a free slot, or
-  dropped at the player's feet if there is none.
+- Hotbar and backpack, slot for slot. An item held on the cursor is saved onto a matching stack or
+  into a free slot (backpack first), or dropped at the player's feet if there is no room.
 - Discovered items and known recipes.
 - Chest contents, slot for slot.
 - Broken crates stay broken.
@@ -29,11 +29,15 @@ the last save, and never leaves a broken or half-written save.
 world stays as it was, and enemies reset. Quitting during the death fade loads as respawned.
 
 **Changing content during development:** an old save still loads. Newly placed objects appear,
-and saved things that no longer exist are skipped.
+and saved things that no longer exist are skipped. A recipe added later is learned on load if the
+item that unlocks it was already discovered. Chests and crates are recognised by their place in the
+scene tree, so renaming or moving one there makes it new (moving it in the world does not).
 
-**Unreadable save:** the file is kept as a backup, a new game starts, and the error is logged.
+**Unreadable save** (damaged, or from another save version): the file is renamed to
+`save.bad-<date>-<time>.json`, a new game starts, and the error is logged.
 
-**Starting over:** delete the save file.
+**Starting over:** with the game closed, delete `save.json` from
+`%APPDATA%\Godot\app_userdata\Survival Crafting Rpg\`.
 
 ## Done when
 - [ ] Move, rearrange inventory, use the chest, quit, relaunch: all as you left it.

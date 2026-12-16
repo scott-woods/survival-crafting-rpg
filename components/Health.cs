@@ -21,6 +21,13 @@ public partial class Health : Node
         EmitSignal(SignalName.Changed, Current, MaxHealth);
     }
 
+    /// <summary>Sets current health, for loading a save.</summary>
+    public void Restore(int current)
+    {
+        Current = Mathf.Clamp(current, 1, MaxHealth);
+        EmitSignal(SignalName.Changed, Current, MaxHealth);
+    }
+
     public void TakeDamage(int amount)
     {
         if (IsDead || amount <= 0) return;

@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bnksyollbt163" path="res://entities/cottage_desk/cottage_desk.tscn" id="6_4alvv"]
 [ext_resource type="PackedScene" uid="uid://btl7gcw8ohuxy" path="res://entities/liberty_bibberty/liberty_bibberty.tscn" id="7_ngdqj"]
 [ext_resource type="PackedScene" uid="uid://cqaufuvbc7tbj" path="res://entities/enemy/slime/slime.tscn" id="8_slime"]
+[ext_resource type="Script" path="res://src/save/SaveManager.cs" id="9_save"]
+[ext_resource type="PackedScene" uid="uid://bop3omdbihdkd" path="res://entities/item_pickup/item_pickup.tscn" id="10_pickup"]
 
 [node name="Cottage" type="Node2D" unique_id=1437743626]
 
@@ -66,6 +68,16 @@ position = Vector2(456, 248)
 
 [node name="Overhead" type="TileMapLayer" parent="." unique_id=1000161217]
 z_index = 5
+
+[node name="SaveManager" type="Node" parent="." node_paths=PackedStringArray("_player", "_inventory", "_recipeBook", "_health", "_hud", "_pickupParent")]
+script = ExtResource("9_save")
+_player = NodePath("../YSort/Player")
+_inventory = NodePath("../YSort/Player/PlayerInventory")
+_recipeBook = NodePath("../YSort/Player/RecipeBook")
+_health = NodePath("../YSort/Player/Health")
+_hud = NodePath("../Hud")
+_pickupParent = NodePath("../YSort")
+_pickupScene = ExtResource("10_pickup")
 
 [node name="Hud" parent="." unique_id=279177133 node_paths=PackedStringArray("_playerInventory", "_recipeBook", "_stamina", "_health") instance=ExtResource("4_54lia")]
 _playerInventory = NodePath("../YSort/Player/PlayerInventory")
