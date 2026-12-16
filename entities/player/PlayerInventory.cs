@@ -16,6 +16,7 @@ public partial class PlayerInventory : Node
 
     public ItemDef SelectedItem => Hotbar[SelectedSlot]?.Def;
     public IReadOnlyList<Inventory> All => _all ??= new[] { Hotbar, Backpack };
+    public IReadOnlyCollection<ItemDef> Discovered => _discovered;
 
     public event Action<int> SelectedSlotChanged;     // for the HUD highlight
     public event Action<ItemDef> SelectedItemChanged; // for equipping
@@ -54,6 +55,9 @@ public partial class PlayerInventory : Node
         SelectedItemChanged?.Invoke(SelectedItem);
     }
     
+    /// <summary>Marks items as already discovered without announcing them, for loading a save.</summary>
+    public void RestoreDiscovered(IEnumerable<ItemDef> items) => _discovered.UnionWith(items);
+
     public ItemStack TryPickup(ItemStack stack)
     {
         stack = Hotbar.Add(stack);

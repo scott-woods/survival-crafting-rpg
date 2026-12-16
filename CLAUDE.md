@@ -1,7 +1,7 @@
 # Project
 Solo-developed game in Godot 4 (.NET), C# first. Details: @docs/vision.md
 
-- Godot version: 4.7.2 (.NET build), game targets net8.0
+- Godot version: 4.8 (.NET build), game targets net10.0
 - Game .csproj: `Survival Crafting Rpg.csproj`
 - Main scene: `world/main.tscn` (instances `world/cottage/cottage.tscn`)
 
@@ -30,5 +30,5 @@ Solo-developed game in Godot 4 (.NET), C# first. Details: @docs/vision.md
 - `dotnet test tests/Core.Tests`
 - `godot --headless --path . --quit-after 120` (check output for errors)
   - `godot` is not on PATH. Use
-    `C:/Development/Projects/Games/Godot/4.x/Godot_v4.7.2-stable_mono_win64/Godot_v4.7.2-stable_mono_win64_console.exe`
+    `C:/Development/Projects/Games/Godot/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64_console.exe`
 You can't judge how it looks or feels. Tell me exactly what to playtest.

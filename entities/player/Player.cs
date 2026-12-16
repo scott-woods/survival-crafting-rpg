@@ -3,6 +3,8 @@ using Godot;
 public partial class Player : CharacterBody2D
 {
     [Signal] public delegate void DiedEventHandler();
+    /// <summary>The death fade is over and the scene is about to reload.</summary>
+    [Signal] public delegate void RespawningEventHandler();
 
     [Export] public float MaxSpeed { get; set; } = 80f;
     [Export] public float Acceleration { get; set; } = 600f;
@@ -137,7 +139,20 @@ public partial class Player : CharacterBody2D
         // and respawn/penalty rules once those are designed.
         var tween = CreateTween();
         tween.TweenProperty(_visuals, "modulate:a", 0f, _respawnDelay * 0.6f).SetDelay(_respawnDelay * 0.4f);
-        tween.TweenCallback(Callable.From(() => GetTree().ReloadCurrentScene()));
+        tween.TweenCallback(Callable.From(() =>
+        {
+            EmitSignal(SignalName.Respawning);
+            GetTree().ReloadCurrentScene();
+        }));
+    }
+
+    /// <summary>Puts the player where a save left them.</summary>
+    public void Restore(Vector2 position, Vector2 facing, int health)
+    {
+        GlobalPosition = position;
+        ResetPhysicsInterpolation();   // otherwise it visibly slides there from the start point
+        if (facing != Vector2.Zero) Facing = facing;
+        _health.Restore(health);
     }
 
     /// <summary>One-off velocity kick, e.g. an attack lunge. Friction/acceleration bleed it off.</summary>

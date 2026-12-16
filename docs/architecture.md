@@ -1,7 +1,7 @@
 # Architecture (describes what exists, not what might)
 
 ## Overview
-- Godot 4.7.2 .NET, game assembly on net8.0, Forward Plus. 480x270 viewport, `canvas_items`
+- Godot 4.8 .NET, game assembly on net10.0, Forward Plus. 480x270 viewport, `canvas_items`
   stretch, nearest filtering, physics interpolation on.
 - `world/main.tscn` instances `world/cottage/cottage.tscn`, which holds the player, HUD, lighting
   (`CanvasModulate` plus a lantern on the player), a chest, three breakable crates, a desk, one NPC
@@ -15,7 +15,7 @@
 | `src/` | Resource definitions, crafting, static services |
 | `ui/` | HUD, inventory grid and slots, crafting menu, dialogue box, theme |
 | `data/` | `.tres` content: items, recipes, enemies, dialogue, UI sounds |
-| `core/`, `tests/Core.Tests/` | Godot-free rules and their tests. Set up, but no game code yet |
+| `core/`, `tests/Core.Tests/` | Godot-free rules and their tests. So far: saving |
 
 ## Systems
 Each entry: what it does, where it lives, who it talks to.
@@ -81,6 +81,17 @@ Each entry: what it does, where it lives, who it talks to.
 - `ui/`. References the player's nodes through exports set in `cottage.tscn`.
 - Receives open-container and start-conversation requests through `UIEvents`.
 
+### Save
+- One save, `user://save.json`. `core/Save/` holds the format (`SaveData`), atomic write and
+  backup of unreadable files (`SaveStore`), and snapshot adjustments (`SaveRules`).
+- `SaveManager` (`src/save/`, a node in `cottage.tscn`) applies the save on scene start and writes
+  it on window close, on a timer, on respawn, and after a crate breaks, a recipe unlocks or a
+  chest closes. It must stay after `YSort` and before `Hud` in the tree.
+- Items and recipes are saved by resource UID; chests and crates by node path from the cottage.
+- Finds chests, crates and pickups through the `chests`, `breakables` and `pickups` groups.
+- Death reloads the scene, so it is a save followed by a load.
+- To save something new: add it to `SaveData`, then to `Snapshot` and `Apply` in `SaveManager`.
+
 ### Static services
 - `Audio` (the only autoload): one-shot sounds, plain or positional, on the SFX and UI buses.
 - `UIEvents`: gameplay asks the UI for something without referencing it.
@@ -117,4 +128,5 @@ Taken from code comments; the date is when they were written down here.
 | 2026-12-16 | Items, weapons, recipes, enemies and dialogue are `Resource`s | Add content as `.tres` files |
 | 2026-12-16 | `Hurtbox` raises a C# event, not a Godot signal | `HitData` is a struct and can't be a signal argument |
 | 2026-12-16 | The player's weapon sweeps a shape query instead of toggling an `Area2D` | A fast strike would skip over targets between physics steps |
+| 2026-12-16 | Placed objects are saved by node path, not a typed ID | Nothing to fill in; renaming or moving one makes it new |
 | 2026-12-16 | A new enemy is a new `EnemyDef` on an inherited scene; new behavior is a new `EnemyState` | Keeps the shared enemy code unchanged |

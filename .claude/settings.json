@@ -1,5 +1,12 @@
 {
   "permissions": {
-    "allow": ["Bash(dotnet build *)", "Bash(dotnet test *)"]
+    "allow": ["Bash(dotnet build *)", "Bash(dotnet test *)"],
+    "deny": [
+      "Edit(/assets/art/**)",
+      "Edit(/assets/audio/**)",
+      "Edit(/assets/fonts/**)",
+      "Edit(/assets/tilesets/**/*.png)",
+      "Edit(/entities/**/sprites/**)"
+    ]
   }
 }

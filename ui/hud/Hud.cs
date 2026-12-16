@@ -23,6 +23,9 @@ public partial class Hud : CanvasLayer
     private DialogueBox _dialogueBox;
 
     public bool IsMenuOpen => _menu.Visible;
+    /// <summary>What the mouse cursor is carrying, if anything.</summary>
+    public ItemStack HeldStack => _held;
+    public event Action ContainerClosed;
 
     public override void _Ready()
     {
@@ -105,6 +108,8 @@ public partial class Hud : CanvasLayer
                 : _sounds.MenuClose;
             Audio.Play(sound, Audio.UiBus);
         }
+
+        if (!open && wasContainer) ContainerClosed?.Invoke();
     }
 
     private bool TryStowHeld()

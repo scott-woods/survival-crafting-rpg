@@ -15,3 +15,6 @@ obj/
 
 # Claude
 CLAUDE.local.md
+
+# Temp copies Godot makes of GDExtension libraries
+addons/**/~*

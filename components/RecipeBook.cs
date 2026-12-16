@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 public partial class RecipeBook : Node
@@ -21,6 +22,16 @@ public partial class RecipeBook : Node
     }
 
     public bool Knows(Recipe recipe) => _known.Contains(recipe);
+
+    /// <summary>
+    /// Loading a save: learns the saved recipes, plus any unlocked by an item already discovered
+    /// (so recipes added after the save was made are learned too). Announces nothing.
+    /// </summary>
+    public void Restore(Predicate<Recipe> wasKnown, IReadOnlyCollection<ItemDef> discovered)
+    {
+        foreach (Recipe r in _allRecipes)
+            if (wasKnown(r) || discovered.Contains(r.UnlockedByItem)) _known.Add(r);
+    }
 
     public bool Unlock(Recipe recipe)
     {

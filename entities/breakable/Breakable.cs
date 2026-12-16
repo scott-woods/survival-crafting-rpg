@@ -2,6 +2,10 @@ using Godot;
 
 public partial class Breakable : StaticBody2D
 {
+    public const string Group = "breakables";
+
+    [Signal] public delegate void BrokeEventHandler();
+
     [Export] private Hurtbox _hurtbox;
     [Export] private Health _health;
     [Export] private Node2D _visual;
@@ -17,6 +21,8 @@ public partial class Breakable : StaticBody2D
 
     public override void _Ready()
     {
+        AddToGroup(Group);
+
         if (_sprite.Material != null)
             _sprite.Material = (Material)_sprite.Material.Duplicate();   // per-crate flash
 
@@ -77,6 +83,7 @@ public partial class Breakable : StaticBody2D
         }
 
         Loot.Drop(_pickupScene, _drops, parent, origin);
+        EmitSignal(SignalName.Broke);
         QueueFree();
     }
 }
