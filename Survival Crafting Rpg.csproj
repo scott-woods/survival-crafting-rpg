@@ -5,4 +5,8 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>SurvivalCraftingRpg</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+      <Compile Remove="core/**;tests/**" />
+      <ProjectReference Include="core/Core.csproj" />
+  </ItemGroup>  
 </Project>
