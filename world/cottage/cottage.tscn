@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://dfeoowfqfrc0" path="res://data/audio/ui_sounds.tres" id="5_q1nhi"]
 [ext_resource type="PackedScene" uid="uid://bnksyollbt163" path="res://entities/cottage_desk/cottage_desk.tscn" id="6_4alvv"]
 [ext_resource type="PackedScene" uid="uid://btl7gcw8ohuxy" path="res://entities/liberty_bibberty/liberty_bibberty.tscn" id="7_ngdqj"]
-[ext_resource type="PackedScene" path="res://entities/enemy/slime/slime.tscn" id="8_slime"]
+[ext_resource type="PackedScene" uid="uid://cqaufuvbc7tbj" path="res://entities/enemy/slime/slime.tscn" id="8_slime"]
 
 [node name="Cottage" type="Node2D" unique_id=1437743626]
 

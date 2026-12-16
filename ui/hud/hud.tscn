@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dcfg6txmba0st" path="res://ui/crafting_menu/crafting_menu.tscn" id="3_w75iv"]
 [ext_resource type="PackedScene" uid="uid://dc8ybbok0fu4v" path="res://ui/dialogue_box/dialogue_box.tscn" id="5_imuuq"]
 [ext_resource type="PackedScene" uid="uid://dvsd1xy5doa8t" path="res://ui/hud/stamina_bar.tscn" id="6_kwc50"]
-[ext_resource type="PackedScene" path="res://ui/hud/health_bar.tscn" id="7_health"]
+[ext_resource type="PackedScene" uid="uid://dcq66klskxet6" path="res://ui/hud/health_bar.tscn" id="7_health"]
 
 [node name="Hud" type="CanvasLayer" unique_id=279177133 node_paths=PackedStringArray("_hotbarGrid", "_backpackGrid", "_menu", "_cursor", "_containerPanel", "_containerGrid", "_healthBar", "_staminaBar", "_bottomHud")]
 script = ExtResource("1_4d6w6")

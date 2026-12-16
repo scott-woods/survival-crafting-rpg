@@ -1,30 +1,29 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://wo225b236spj"]
 
-[ext_resource type="Script" path="res://entities/enemy/Enemy.cs" id="1_enemy"]
-[ext_resource type="Script" path="res://entities/enemy/EnemyStateMachine.cs" id="2_machine"]
-[ext_resource type="Script" path="res://entities/enemy/states/IdleState.cs" id="3_idle"]
-[ext_resource type="Script" path="res://entities/enemy/states/ChaseState.cs" id="4_chase"]
-[ext_resource type="Script" path="res://entities/enemy/states/AttackState.cs" id="5_attack"]
-[ext_resource type="Script" path="res://entities/enemy/states/StaggerState.cs" id="6_stagger"]
-[ext_resource type="Script" path="res://components/Health.cs" id="7_health"]
-[ext_resource type="Script" path="res://components/Hurtbox.cs" id="8_hurtbox"]
-[ext_resource type="Script" path="res://components/Hitbox.cs" id="9_hitbox"]
+[ext_resource type="Script" uid="uid://dr3xegthpa8fk" path="res://entities/enemy/Enemy.cs" id="1_enemy"]
+[ext_resource type="Script" uid="uid://maxvj2iikaeq" path="res://entities/enemy/EnemyStateMachine.cs" id="2_machine"]
+[ext_resource type="Script" uid="uid://dy0vb6nnn3rl8" path="res://entities/enemy/states/IdleState.cs" id="3_idle"]
+[ext_resource type="Script" uid="uid://ccvr0ls7q67ap" path="res://entities/enemy/states/ChaseState.cs" id="4_chase"]
+[ext_resource type="Script" uid="uid://ccg1q1qr1owep" path="res://entities/enemy/states/AttackState.cs" id="5_attack"]
+[ext_resource type="Script" uid="uid://2ny7cll388c7" path="res://entities/enemy/states/StaggerState.cs" id="6_stagger"]
+[ext_resource type="Script" uid="uid://bp2upumnjtykx" path="res://components/Health.cs" id="7_health"]
+[ext_resource type="Script" uid="uid://cysp8b144lcr1" path="res://components/Hurtbox.cs" id="8_hurtbox"]
+[ext_resource type="Script" uid="uid://cdudlyqbian7a" path="res://components/Hitbox.cs" id="9_hitbox"]
 [ext_resource type="Texture2D" uid="uid://dkqhs6rb33t6o" path="res://assets/art/icon.svg" id="10_icon"]
 [ext_resource type="Shader" uid="uid://bryk5xfkd0ee3" path="res://assets/shaders/hit_flash.gdshader" id="11_flash"]
 [ext_resource type="PackedScene" uid="uid://bop3omdbihdkd" path="res://entities/item_pickup/item_pickup.tscn" id="12_pickup"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 5.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
 shader = ExtResource("11_flash")
 shader_parameter/flash = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
-radius = 5.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
 radius = 7.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
-radius = 10.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1600000001 node_paths=PackedStringArray("_machine", "_hurtbox", "_hitbox", "_health", "_visual", "_sprite")]
 collision_layer = 64

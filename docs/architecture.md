@@ -1,7 +1,7 @@
 # Architecture (describes what exists, not what might)
 
 ## Overview
-- Godot 4.7.2 .NET, game assembly on net8.0, Forward Plus. 480x270 viewport, `canvas_items`
+- Godot 4.8 .NET, game assembly on net10.0, Forward Plus. 480x270 viewport, `canvas_items`
   stretch, nearest filtering, physics interpolation on.
 - `world/main.tscn` instances `world/cottage/cottage.tscn`, which holds the player, HUD, lighting
   (`CanvasModulate` plus a lantern on the player), a chest, three breakable crates, a desk, one NPC
